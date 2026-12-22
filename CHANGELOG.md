@@ -6,6 +6,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+- `railroad` now renders with version 0.4 of the `railroad` crate. The diagrams
+  look the same, but the embedded stylesheet's selectors are now scoped to
+  theme classes (`.railroad-themed`, `.railroad-theme-light`) instead of
+  `svg.railroad`, and the root `<svg>` carries those classes next to
+  `railroad`. Check any CSS of your own that overrides or replaces the embedded
+  rules.
+
 ## [0.6.0-beta.3] - 2026-11-18
 
 ### Changed
