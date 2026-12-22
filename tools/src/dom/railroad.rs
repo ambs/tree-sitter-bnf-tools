@@ -4,7 +4,10 @@ use std::collections::HashSet;
 use std::fmt;
 
 use railroad::svg::{self, HDir};
-use railroad::{Comment, Empty, LabeledBox, Link, Node, NodeGeometry, Optional, Repeat};
+use railroad::{
+    AttributeValue, Comment, Empty, LabeledBox, Link, Node, NodeGeometry, Optional, Repeat, Theme,
+    attr_name, element_name,
+};
 
 use super::nodes::{GrammarNode, PrecKind, PrecLevel};
 
@@ -58,7 +61,7 @@ struct ClassGroup {
     /// The wrapped node, drawn unchanged inside the group.
     inner: Box<dyn Node>,
     /// The value of the group's `class` attribute.
-    class: String,
+    class: AttributeValue,
 }
 
 impl Node for ClassGroup {
@@ -79,8 +82,8 @@ impl Node for ClassGroup {
 
     /// Draws the inner node inside a classed `<g>`.
     fn draw(&self, x: i64, y: i64, h_dir: HDir) -> svg::Element {
-        svg::Element::new("g")
-            .set("class", &self.class)
+        svg::Element::new(element_name!("g"))
+            .set(attr_name!("class"), self.class.clone())
             .add(self.inner.draw(x, y, h_dir))
     }
 
@@ -91,8 +94,8 @@ impl Node for ClassGroup {
 
     /// Draws the inner node with `geo` inside a classed `<g>`.
     fn draw_with_geometry(&self, x: i64, y: i64, h_dir: HDir, geo: &NodeGeometry) -> svg::Element {
-        svg::Element::new("g")
-            .set("class", &self.class)
+        svg::Element::new(element_name!("g"))
+            .set(attr_name!("class"), self.class.clone())
             .add(self.inner.draw_with_geometry(x, y, h_dir, geo))
     }
 
@@ -106,7 +109,7 @@ impl Node for ClassGroup {
         geo: &NodeGeometry,
     ) -> fmt::Result {
         let mut group = out.start_element("g")?;
-        group.attr("class", &self.class)?;
+        group.attr(attr_name!("class"), self.class.clone());
         group.finish()?;
         self.inner.render_with_geometry(out, x, y, h_dir, geo)?;
         out.end_element("g")
@@ -123,7 +126,8 @@ impl Node for ClassGroup {
 fn labeled(inner: Box<dyn Node>, text: String, kind: &str) -> Box<dyn Node> {
     Box::new(ClassGroup {
         inner: Box::new(LabeledBox::new(inner, Comment::new(text))),
-        class: format!("annotation-{kind}"),
+        class: AttributeValue::try_from(format!("annotation-{kind}"))
+            .expect("hardcoded annotation kinds are valid XML"),
     })
 }
 
@@ -285,6 +289,11 @@ fn production_to_sequence(
 const LABEL_HEIGHT: i64 = 24;
 /// Vertical gap (px) inserted between consecutive rule blocks.
 const RULE_GAP: i64 = 16;
+/// Root `class` of the combined single-file SVG.
+///
+/// [`railroad::DEFAULT_CSS`] only styles diagrams carrying a theme's classes; these
+/// are the ones the crate itself sets for [`Theme::Light`].
+const ROOT_CLASS: &str = "railroad railroad-themed railroad-theme-light";
 
 /// Renders rules from `grammar` stacked vertically into a single SVG document.
 ///
@@ -382,7 +391,7 @@ pub fn emit_single_file(
     out.push_str(&format!(
         "<svg xmlns=\"http://www.w3.org/2000/svg\" \
          xmlns:xlink=\"http://www.w3.org/1999/xlink\" \
-         class=\"railroad\" \
+         class=\"{ROOT_CLASS}\" \
          viewBox=\"0 0 {max_width} {total_height}\">\n"
     ));
     out.push_str("<style>");
@@ -454,7 +463,7 @@ pub fn emit_split(
     for (name, prod) in &grammar.productions {
         let seq = production_to_sequence(prod, &LinkMode::Split, &defined, &mut warnings, annotate);
         // Each file stands alone, so embed the stylesheet for correct rendering.
-        let diagram = railroad::Diagram::new_with_stylesheet(seq, &railroad::Stylesheet::Light);
+        let diagram = railroad::Diagram::new_with_stylesheet(seq, &Theme::Light);
         std::fs::write(output_dir.join(format!("{name}.svg")), diagram.to_string())?;
     }
 
@@ -544,7 +553,7 @@ mod tests {
     fn class_group_wraps_inner_in_all_render_paths() {
         let node = ClassGroup {
             inner: Box::new(railroad::Terminal::new("T".to_owned())),
-            class: "annotation-test".to_owned(),
+            class: railroad::attr_value!("annotation-test"),
         };
         let inner = railroad::Terminal::new("T".to_owned());
         assert_eq!(node.width(), inner.width());
@@ -906,6 +915,23 @@ mod tests {
             1,
             "stylesheet must appear exactly once"
         );
+    }
+
+    /// Returns the `class` attribute of the root `<svg>` tag of `svg`.
+    fn root_class(svg: &str) -> &str {
+        let tag = &svg[..svg.find('>').unwrap()];
+        let value = &tag[tag.find("class=\"").unwrap() + "class=\"".len()..];
+        &value[..value.find('"').unwrap()]
+    }
+
+    #[test]
+    /// The hand-built single-file root carries the same theme classes the crate puts on
+    /// a light-themed diagram; without them the embedded stylesheet matches nothing.
+    fn single_file_root_has_light_theme_classes() {
+        let (svg, _) = emit_single_file(&two_rule_grammar(), None, false).unwrap();
+        let themed =
+            railroad::Diagram::new_with_stylesheet(railroad::Empty, &Theme::Light).to_string();
+        assert_eq!(root_class(&svg), root_class(&themed));
     }
 
     /// Builds a single-rule Grammar fixture whose body is a `field(...)` annotation,
