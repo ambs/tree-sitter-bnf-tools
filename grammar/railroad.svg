@@ -1,52 +1,278 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" class="railroad" viewBox="0 0 910 4931">
-<style>svg.railroad {
-background-color: hsl(30, 20%, 95%);
-background-size: 15px 15px;
-background-image: linear-gradient(to right, rgba(30, 30, 30, .05) 1px, transparent 1px),
-		  linear-gradient(to bottom, rgba(30, 30, 30, .05) 1px, transparent 1px);
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" class="railroad railroad-themed railroad-theme-light" viewBox="0 0 920 5144">
+<style>/*
+The Rust, Coal, Navy, and Ayu palettes are derived from mdBook (MPL-2.0).
+https://github.com/rust-lang/mdBook/blob/b90df240a318da0c59ec3efe6b75a58f63c6c459/crates/mdbook-html/front-end/css/variables.css
+
+Keep the common and theme-specific selectors at equal specificity so callers
+can override them with their own stylesheets.
+*/
+/* Grid backgrounds for browser rendering. */
+.railroad-theme-light {
+  background-color: hsl(30, 20%, 95%);
+  background-image: linear-gradient(to right, rgba(30, 30, 30, .05) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(30, 30, 30, .05) 1px, transparent 1px);
 }
 
-svg.railroad rect.railroad_canvas {
-stroke-width: 0px;
-fill: none;
+.railroad-theme-dark {
+  background-color: hsl(230, 10%, 20%);
+  background-image: linear-gradient(to right, rgba(150, 150, 150, .05) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(150, 150, 150, .05) 1px, transparent 1px);
 }
 
-svg.railroad path {
-stroke-width: 3px;
-stroke: black;
-fill: none;
+.railroad-theme-rust {
+  background-color: hsl(60, 9%, 87%);
+  background-image: linear-gradient(to right, rgba(38, 38, 37, .05) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(38, 38, 37, .05) 1px, transparent 1px);
 }
 
-svg.railroad .debug {
-stroke-width: 1px;
-stroke: red;
+.railroad-theme-coal {
+  background-color: hsl(200, 7%, 8%);
+  background-image: linear-gradient(to right, rgba(152, 163, 173, .05) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(152, 163, 173, .05) 1px, transparent 1px);
 }
 
-svg.railroad text {
-font: 14px monospace;
-text-anchor: middle;
+.railroad-theme-navy {
+  background-color: hsl(226, 23%, 11%);
+  background-image: linear-gradient(to right, rgba(188, 189, 208, .05) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(188, 189, 208, .05) 1px, transparent 1px);
 }
 
-svg.railroad .nonterminal text {
-font-weight: bold;
+.railroad-theme-ayu {
+  background-color: hsl(210, 25%, 8%);
+  background-image: linear-gradient(to right, rgba(197, 197, 197, .05) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(197, 197, 197, .05) 1px, transparent 1px);
 }
 
-svg.railroad text.comment {
-font: italic 12px monospace;
+.railroad-theme-light,
+.railroad-theme-dark,
+.railroad-theme-rust,
+.railroad-theme-coal,
+.railroad-theme-navy,
+.railroad-theme-ayu {
+  background-size: 15px 15px;
 }
 
-svg.railroad rect {
-stroke-width: 3px;
-stroke: black;
-fill:hsl(-290, 70%, 90%);
+/* The render-safe themes paint the SVG canvas instead of the CSS background. */
+.railroad-themed rect.railroad_canvas {
+  stroke-width: 0px;
+  fill: none;
 }
 
-svg.railroad g.labeledbox > rect {
-stroke-width: 1px;
-stroke: grey;
-stroke-dasharray: 5px;
-fill: rgb(90, 90, 150);
-fill-opacity: .1;
+.railroad-theme-light-safe rect.railroad_canvas {
+  fill: hsl(30, 20%, 95%);
+}
+
+.railroad-theme-dark-safe rect.railroad_canvas {
+  fill: hsl(230, 10%, 20%);
+}
+
+.railroad-themed path {
+  stroke-width: 3px;
+  stroke: black;
+  fill: none;
+}
+
+.railroad-theme-dark path,
+.railroad-theme-dark-safe path {
+  stroke: hsl(200, 10%, 60%);
+}
+
+.railroad-theme-rust path {
+  stroke: #262625;
+}
+
+.railroad-theme-coal path {
+  stroke: #98a3ad;
+}
+
+.railroad-theme-navy path {
+  stroke: #bcbdd0;
+}
+
+.railroad-theme-ayu path {
+  stroke: #c5c5c5;
+}
+
+.railroad-themed .continuation circle,
+.railroad-themed .continuation-start circle,
+.railroad-themed .continuation-end circle {
+  fill: black;
+  stroke: none;
+}
+
+.railroad-theme-dark .continuation circle,
+.railroad-theme-dark .continuation-start circle,
+.railroad-theme-dark .continuation-end circle,
+.railroad-theme-dark-safe .continuation circle,
+.railroad-theme-dark-safe .continuation-start circle,
+.railroad-theme-dark-safe .continuation-end circle {
+  fill: hsl(200, 10%, 60%);
+}
+
+.railroad-theme-rust .continuation circle,
+.railroad-theme-rust .continuation-start circle,
+.railroad-theme-rust .continuation-end circle {
+  fill: #262625;
+}
+
+.railroad-theme-coal .continuation circle,
+.railroad-theme-coal .continuation-start circle,
+.railroad-theme-coal .continuation-end circle {
+  fill: #98a3ad;
+}
+
+.railroad-theme-navy .continuation circle,
+.railroad-theme-navy .continuation-start circle,
+.railroad-theme-navy .continuation-end circle {
+  fill: #bcbdd0;
+}
+
+.railroad-theme-ayu .continuation circle,
+.railroad-theme-ayu .continuation-start circle,
+.railroad-theme-ayu .continuation-end circle {
+  fill: #c5c5c5;
+}
+
+.railroad-themed .debug {
+  stroke-width: 1px;
+  stroke: red;
+}
+
+.railroad-themed text {
+  font: 14px monospace;
+  text-anchor: middle;
+}
+
+.railroad-theme-dark text,
+.railroad-theme-dark-safe text {
+  fill: hsl(230, 30%, 80%);
+}
+
+.railroad-theme-rust text {
+  fill: #262625;
+}
+
+.railroad-theme-coal text {
+  fill: #98a3ad;
+}
+
+.railroad-theme-navy text {
+  fill: #bcbdd0;
+}
+
+.railroad-theme-ayu text {
+  fill: #c5c5c5;
+}
+
+.railroad-themed .nonterminal text {
+  font-weight: bold;
+}
+
+.railroad-themed text.comment {
+  font: italic 12px monospace;
+}
+
+.railroad-themed rect,
+.railroad-themed .annotation > path.annotation-marker {
+  stroke-width: 3px;
+  stroke: black;
+  fill: hsl(-290, 70%, 90%);
+}
+
+.railroad-theme-dark rect,
+.railroad-theme-dark .annotation > path.annotation-marker,
+.railroad-theme-dark-safe rect,
+.railroad-theme-dark-safe .annotation > path.annotation-marker {
+  stroke: hsl(200, 10%, 50%);
+  fill: hsl(230, 20%, 20%);
+}
+
+.railroad-theme-rust rect,
+.railroad-theme-rust .annotation > path.annotation-marker {
+  stroke: #b38f6b;
+  fill: #b3a497;
+}
+
+.railroad-theme-coal rect,
+.railroad-theme-coal .annotation > path.annotation-marker {
+  stroke: #43484d;
+  fill: #1f2124;
+}
+
+.railroad-theme-navy rect,
+.railroad-theme-navy .annotation > path.annotation-marker {
+  stroke: #737480;
+  fill: #282e40;
+}
+
+.railroad-theme-ayu rect,
+.railroad-theme-ayu .annotation > path.annotation-marker {
+  stroke: #5c6773;
+  fill: #191f26;
+}
+
+.railroad-themed g.labeledbox > rect,
+.railroad-themed .annotation > path.annotation-connector {
+  stroke-width: 1px;
+  stroke: grey;
+  stroke-dasharray: 5px;
+  fill: rgb(90, 90, 150);
+  fill-opacity: .1;
+}
+
+.railroad-theme-rust g.labeledbox > rect,
+.railroad-theme-rust .annotation > path.annotation-connector {
+  stroke: #b38f6b;
+  fill: rgb(230, 159, 103);
+}
+
+.railroad-theme-coal g.labeledbox > rect,
+.railroad-theme-coal .annotation > path.annotation-connector {
+  stroke: #43484d;
+  fill: rgb(52, 115, 173);
+}
+
+.railroad-theme-navy g.labeledbox > rect,
+.railroad-theme-navy .annotation > path.annotation-connector {
+  stroke: #737480;
+  fill: rgb(43, 121, 162);
+}
+
+.railroad-theme-ayu g.labeledbox > rect,
+.railroad-theme-ayu .annotation > path.annotation-connector {
+  stroke: #5c6773;
+  fill: rgb(255, 180, 84);
+}
+
+.railroad-themed .annotation > path.annotation-connector {
+  fill: none;
+}
+
+/* Annotation markers use wavy arrows distinct from rail traversal arrows. */
+.railroad-themed .annotation > path.annotation-direction {
+  stroke-width: 2px;
+  stroke: black;
+}
+
+.railroad-theme-dark .annotation > path.annotation-direction,
+.railroad-theme-dark-safe .annotation > path.annotation-direction {
+  stroke: hsl(230, 30%, 80%);
+}
+
+.railroad-theme-rust .annotation > path.annotation-direction {
+  stroke: #262625;
+}
+
+.railroad-theme-coal .annotation > path.annotation-direction {
+  stroke: #98a3ad;
+}
+
+.railroad-theme-navy .annotation > path.annotation-direction {
+  stroke: #bcbdd0;
+}
+
+.railroad-theme-ayu .annotation > path.annotation-direction {
+  stroke: #c5c5c5;
 }
 </style>
 <rect width="100%" height="100%" class="railroad_canvas"/>
@@ -54,45 +280,45 @@ fill-opacity: .1;
 <text x="10" y="18" style="font:bold 14px monospace;text-anchor:start">grammar</text>
 <g transform="translate(0, 24)">
 <g class="sequence">
-<path d=" M 10 21 a 5 5 0 0 1 5 -5 a 5 5 0 0 1 5 5 a 5 5 0 0 1 -5 5 a 5 5 0 0 1 -5 -5 m 10 0 h 5"/>
+<path d=" M 10 26 a 5 5 0 0 1 5 -5 a 5 5 0 0 1 5 5 a 5 5 0 0 1 -5 5 a 5 5 0 0 1 -5 -5 m 10 0 h 5"/>
 <g class="repeat">
-<path d=" M 35 21 h 12 m 148 0 h 12 m -12 0 a 12 12 0 0 1 12 12 v 30 a 12 12 0 0 1 -12 12 m 0 0 h -148 m 77 0 l 5 -5 m 0 10 l -5 -5 m -77 0 a 12 12 0 0 1 -12 -12 v -30 a 12 12 0 0 1 12 -12"/>
+<path d=" M 35 26 h 5 h 12 m 148 0 h 12 h 5 m -17 0 a 12 12 0 0 1 12 12 v 30 a 12 12 0 0 1 -12 12 m 0 0 h -148 m 77 0 l 5 -5 m 0 10 l -5 -5 m -77 0 a 12 12 0 0 1 -12 -12 v -30 a 12 12 0 0 1 12 -12"/>
 <g>
 </g>
 <g class="choice">
-<path d=" M 47 21 h 24 m 52 0 h 72 m -33 0 l -5 -5 m 0 10 l 5 -5 m 33 0"/>
-<a xlink:href="#rule-rule" class="link">
+<path d=" M 52 26 h 24 m 52 0 h 72 m -33 0 l -5 -5 m 0 10 l 5 -5 m 33 0"/>
+<a class="link" xlink:href="#rule-rule">
 <g class="nonterminal">
-<rect x="71" y="10" height="22" width="52"/>
-<text x="97" y="26">
+<rect x="76" y="15" height="22" width="52"/>
+<text x="102" y="31">
 rule</text>
 </g>
 </a>
-<path d=" M 47 21 a 12 12 0 0 1 12 12 v 9 m 124 0 v -9 a 12 12 0 0 1 12 -12"/>
-<path d=" M 59 42 v 0 a 12 12 0 0 0 12 12 m 100 0 h 0 a 12 12 0 0 0 12 -12 v 0"/>
-<a xlink:href="#rule-_directive" class="link">
+<path d=" M 52 26 a 12 12 0 0 1 12 12 v 9 m 124 0 v -9 a 12 12 0 0 1 12 -12"/>
+<path d=" M 64 47 v 0 a 12 12 0 0 0 12 12 m 100 0 h 0 a 12 12 0 0 0 12 -12 v 0"/>
+<a class="link" xlink:href="#rule-_directive">
 <g class="nonterminal">
-<rect x="71" y="43" height="22" width="100"/>
-<text x="121" y="59">
+<rect x="76" y="48" height="22" width="100"/>
+<text x="126" y="64">
 _directive</text>
 </g>
 </a>
 </g>
 </g>
-<path d=" M 217 21 h 5 a 5 5 0 0 1 5 -5 a 5 5 0 0 1 5 5 a 5 5 0 0 1 -5 5 a 5 5 0 0 1 -5 -5"/>
-<path d=" M 25 21 h 10"/>
-<path d=" M 207 21 h 10"/>
+<path d=" M 227 26 h 5 a 5 5 0 0 1 5 -5 a 5 5 0 0 1 5 5 a 5 5 0 0 1 -5 5 a 5 5 0 0 1 -5 -5"/>
+<path d=" M 25 26 h 10"/>
+<path d=" M 217 26 h 10"/>
 </g>
 </g>
 </g>
-<g id="rule-_directive" transform="translate(0, 125)">
+<g id="rule-_directive" transform="translate(0, 135)">
 <text x="10" y="18" style="font:bold 14px monospace;text-anchor:start">_directive</text>
 <g transform="translate(0, 24)">
 <g class="sequence">
 <path d=" M 10 21 a 5 5 0 0 1 5 -5 a 5 5 0 0 1 5 5 a 5 5 0 0 1 -5 5 a 5 5 0 0 1 -5 -5 m 10 0 h 5"/>
 <g class="choice">
 <path d=" M 35 21 h 24 m 132 0 h 80 m -37 0 l -5 -5 m 0 10 l 5 -5 m 37 0"/>
-<a xlink:href="#rule-axiomDirective" class="link">
+<a class="link" xlink:href="#rule-axiomDirective">
 <g class="nonterminal">
 <rect x="59" y="10" height="22" width="132"/>
 <text x="125" y="26">
@@ -109,7 +335,7 @@ axiomDirective</text>
 <path d=" M 47 240 v 33 m 212 0 v -33"/>
 <path d=" M 47 273 v 33 m 212 0 v -33"/>
 <path d=" M 47 42 v 0 a 12 12 0 0 0 12 12 m 124 0 h 64 m -29 0 l -5 -5 m 0 10 l 5 -5 m 29 0 a 12 12 0 0 0 12 -12 v 0"/>
-<a xlink:href="#rule-wordDirective" class="link">
+<a class="link" xlink:href="#rule-wordDirective">
 <g class="nonterminal">
 <rect x="59" y="43" height="22" width="124"/>
 <text x="121" y="59">
@@ -117,7 +343,7 @@ wordDirective</text>
 </g>
 </a>
 <path d=" M 47 75 v 0 a 12 12 0 0 0 12 12 m 164 0 h 24 a 12 12 0 0 0 12 -12 v 0"/>
-<a xlink:href="#rule-conflictsDirective" class="link">
+<a class="link" xlink:href="#rule-conflictsDirective">
 <g class="nonterminal">
 <rect x="59" y="76" height="22" width="164"/>
 <text x="141" y="92">
@@ -125,7 +351,7 @@ conflictsDirective</text>
 </g>
 </a>
 <path d=" M 47 108 v 0 a 12 12 0 0 0 12 12 m 188 0 h 0 a 12 12 0 0 0 12 -12 v 0"/>
-<a xlink:href="#rule-precedencesDirective" class="link">
+<a class="link" xlink:href="#rule-precedencesDirective">
 <g class="nonterminal">
 <rect x="59" y="109" height="22" width="188"/>
 <text x="153" y="125">
@@ -133,7 +359,7 @@ precedencesDirective</text>
 </g>
 </a>
 <path d=" M 47 141 v 0 a 12 12 0 0 0 12 12 m 140 0 h 48 a 12 12 0 0 0 12 -12 v 0"/>
-<a xlink:href="#rule-inlineDirective" class="link">
+<a class="link" xlink:href="#rule-inlineDirective">
 <g class="nonterminal">
 <rect x="59" y="142" height="22" width="140"/>
 <text x="129" y="158">
@@ -141,7 +367,7 @@ inlineDirective</text>
 </g>
 </a>
 <path d=" M 47 174 v 0 a 12 12 0 0 0 12 12 m 172 0 h 16 a 12 12 0 0 0 12 -12 v 0"/>
-<a xlink:href="#rule-supertypesDirective" class="link">
+<a class="link" xlink:href="#rule-supertypesDirective">
 <g class="nonterminal">
 <rect x="59" y="175" height="22" width="172"/>
 <text x="145" y="191">
@@ -149,7 +375,7 @@ supertypesDirective</text>
 </g>
 </a>
 <path d=" M 47 207 v 0 a 12 12 0 0 0 12 12 m 140 0 h 48 a 12 12 0 0 0 12 -12 v 0"/>
-<a xlink:href="#rule-extrasDirective" class="link">
+<a class="link" xlink:href="#rule-extrasDirective">
 <g class="nonterminal">
 <rect x="59" y="208" height="22" width="140"/>
 <text x="129" y="224">
@@ -157,7 +383,7 @@ extrasDirective</text>
 </g>
 </a>
 <path d=" M 47 240 v 0 a 12 12 0 0 0 12 12 m 148 0 h 40 a 12 12 0 0 0 12 -12 v 0"/>
-<a xlink:href="#rule-includeDirective" class="link">
+<a class="link" xlink:href="#rule-includeDirective">
 <g class="nonterminal">
 <rect x="59" y="241" height="22" width="148"/>
 <text x="133" y="257">
@@ -165,7 +391,7 @@ includeDirective</text>
 </g>
 </a>
 <path d=" M 47 273 v 0 a 12 12 0 0 0 12 12 m 164 0 h 24 a 12 12 0 0 0 12 -12 v 0"/>
-<a xlink:href="#rule-externalsDirective" class="link">
+<a class="link" xlink:href="#rule-externalsDirective">
 <g class="nonterminal">
 <rect x="59" y="274" height="22" width="164"/>
 <text x="141" y="290">
@@ -173,7 +399,7 @@ externalsDirective</text>
 </g>
 </a>
 <path d=" M 47 306 v 0 a 12 12 0 0 0 12 12 m 156 0 h 32 a 12 12 0 0 0 12 -12 v 0"/>
-<a xlink:href="#rule-reservedDirective" class="link">
+<a class="link" xlink:href="#rule-reservedDirective">
 <g class="nonterminal">
 <rect x="59" y="307" height="22" width="156"/>
 <text x="137" y="323">
@@ -187,7 +413,7 @@ reservedDirective</text>
 </g>
 </g>
 </g>
-<g id="rule-axiomDirective" transform="translate(0, 504)">
+<g id="rule-axiomDirective" transform="translate(0, 514)">
 <text x="10" y="18" style="font:bold 14px monospace;text-anchor:start">axiomDirective</text>
 <g transform="translate(0, 24)">
 <g class="sequence">
@@ -198,7 +424,7 @@ reservedDirective</text>
 <text x="77" y="26">
 &#x27;%axiom&#x27;</text>
 </g>
-<a xlink:href="#rule-nonTerminal" class="link">
+<a class="link" xlink:href="#rule-nonTerminal">
 <g class="nonterminal">
 <rect x="129" y="10" height="22" width="108"/>
 <text x="183" y="26">
@@ -213,7 +439,7 @@ nonTerminal</text>
 </g>
 </g>
 </g>
-<g id="rule-wordDirective" transform="translate(0, 586)">
+<g id="rule-wordDirective" transform="translate(0, 596)">
 <text x="10" y="18" style="font:bold 14px monospace;text-anchor:start">wordDirective</text>
 <g transform="translate(0, 24)">
 <g class="sequence">
@@ -224,7 +450,7 @@ nonTerminal</text>
 <text x="73" y="26">
 &#x27;%word&#x27;</text>
 </g>
-<a xlink:href="#rule-nonTerminal" class="link">
+<a class="link" xlink:href="#rule-nonTerminal">
 <g class="nonterminal">
 <rect x="121" y="10" height="22" width="108"/>
 <text x="175" y="26">
@@ -239,7 +465,7 @@ nonTerminal</text>
 </g>
 </g>
 </g>
-<g id="rule-includeDirective" transform="translate(0, 668)">
+<g id="rule-includeDirective" transform="translate(0, 678)">
 <text x="10" y="18" style="font:bold 14px monospace;text-anchor:start">includeDirective</text>
 <g transform="translate(0, 24)">
 <g class="sequence">
@@ -250,7 +476,7 @@ nonTerminal</text>
 <text x="85" y="26">
 &#x27;%include&#x27;</text>
 </g>
-<a xlink:href="#rule-literal" class="link">
+<a class="link" xlink:href="#rule-literal">
 <g class="nonterminal">
 <rect x="145" y="10" height="22" width="76"/>
 <text x="183" y="26">
@@ -265,351 +491,351 @@ literal</text>
 </g>
 </g>
 </g>
-<g id="rule-conflictsDirective" transform="translate(0, 750)">
+<g id="rule-conflictsDirective" transform="translate(0, 760)">
 <text x="10" y="18" style="font:bold 14px monospace;text-anchor:start">conflictsDirective</text>
 <g transform="translate(0, 24)">
 <g class="sequence">
-<path d=" M 10 34 a 5 5 0 0 1 5 -5 a 5 5 0 0 1 5 5 a 5 5 0 0 1 -5 5 a 5 5 0 0 1 -5 -5 m 10 0 h 5"/>
+<path d=" M 10 43 a 5 5 0 0 1 5 -5 a 5 5 0 0 1 5 5 a 5 5 0 0 1 -5 5 a 5 5 0 0 1 -5 -5 m 10 0 h 5"/>
 <g class="sequence">
 <g class="terminal">
-<rect x="35" y="23" height="22" width="116" rx="10" ry="10"/>
-<text x="93" y="39">
+<rect x="35" y="32" height="22" width="116" rx="10" ry="10"/>
+<text x="93" y="48">
 &#x27;%conflicts&#x27;</text>
 </g>
-<a xlink:href="#rule-conflictGroup" class="link">
+<a class="link" xlink:href="#rule-conflictGroup">
 <g class="nonterminal">
-<rect x="161" y="23" height="22" width="124"/>
-<text x="223" y="39">
+<rect x="161" y="32" height="22" width="124"/>
+<text x="223" y="48">
 conflictGroup</text>
 </g>
 </a>
 <g class="optional">
-<path d=" M 295 34 h 24 m -24 0 a 12 12 0 0 0 12 -12 v 0 a 12 12 0 0 1 12 -12 h 202 m -98 0 l -5 -5 m 0 10 l 5 -5 m 98 0 a 12 12 0 0 1 12 12 v 0 a 12 12 0 0 0 12 12 h -24"/>
+<path d=" M 295 43 h 24 m -24 0 a 12 12 0 0 0 12 -12 v -4 a 12 12 0 0 1 12 -12 h 212 m -103 0 l -5 -5 m 0 10 l 5 -5 m 103 0 a 12 12 0 0 1 12 12 v 4 a 12 12 0 0 0 12 12 h -24"/>
 <g class="repeat">
-<path d=" M 319 34 h 12 m 178 0 h 12 m -12 0 a 12 12 0 0 1 12 12 v 0 a 12 12 0 0 1 -12 12 m 0 0 h -178 m 92 0 l 5 -5 m 0 10 l -5 -5 m -92 0 a 12 12 0 0 1 -12 -12 v 0 a 12 12 0 0 1 12 -12"/>
+<path d=" M 319 43 h 5 h 12 m 178 0 h 12 h 5 m -17 0 a 12 12 0 0 1 12 12 v 0 a 12 12 0 0 1 -12 12 m 0 0 h -178 m 92 0 l 5 -5 m 0 10 l -5 -5 m -92 0 a 12 12 0 0 1 -12 -12 v 0 a 12 12 0 0 1 12 -12"/>
 <g>
 </g>
 <g class="sequence">
 <g class="terminal">
-<rect x="331" y="23" height="22" width="44" rx="10" ry="10"/>
-<text x="353" y="39">
+<rect x="336" y="32" height="22" width="44" rx="10" ry="10"/>
+<text x="358" y="48">
 &#x27;,&#x27;</text>
 </g>
-<a xlink:href="#rule-conflictGroup" class="link">
+<a class="link" xlink:href="#rule-conflictGroup">
 <g class="nonterminal">
-<rect x="385" y="23" height="22" width="124"/>
-<text x="447" y="39">
+<rect x="390" y="32" height="22" width="124"/>
+<text x="452" y="48">
 conflictGroup</text>
 </g>
 </a>
-<path d=" M 375 34 h 10"/>
+<path d=" M 380 43 h 10"/>
 </g>
 </g>
 </g>
-<path d=" M 151 34 h 10"/>
-<path d=" M 285 34 h 10"/>
+<path d=" M 151 43 h 10"/>
+<path d=" M 285 43 h 10"/>
 </g>
-<path d=" M 555 34 h 5 a 5 5 0 0 1 5 -5 a 5 5 0 0 1 5 5 a 5 5 0 0 1 -5 5 a 5 5 0 0 1 -5 -5"/>
-<path d=" M 25 34 h 10"/>
-<path d=" M 545 34 h 10"/>
+<path d=" M 565 43 h 5 a 5 5 0 0 1 5 -5 a 5 5 0 0 1 5 5 a 5 5 0 0 1 -5 5 a 5 5 0 0 1 -5 -5"/>
+<path d=" M 25 43 h 10"/>
+<path d=" M 555 43 h 10"/>
 </g>
 </g>
 </g>
-<g id="rule-conflictGroup" transform="translate(0, 858)">
+<g id="rule-conflictGroup" transform="translate(0, 882)">
 <text x="10" y="18" style="font:bold 14px monospace;text-anchor:start">conflictGroup</text>
 <g transform="translate(0, 24)">
 <g class="sequence">
-<path d=" M 10 34 a 5 5 0 0 1 5 -5 a 5 5 0 0 1 5 5 a 5 5 0 0 1 -5 5 a 5 5 0 0 1 -5 -5 m 10 0 h 5"/>
+<path d=" M 10 43 a 5 5 0 0 1 5 -5 a 5 5 0 0 1 5 5 a 5 5 0 0 1 -5 5 a 5 5 0 0 1 -5 -5 m 10 0 h 5"/>
 <g class="sequence">
 <g class="terminal">
-<rect x="35" y="23" height="22" width="44" rx="10" ry="10"/>
-<text x="57" y="39">
+<rect x="35" y="32" height="22" width="44" rx="10" ry="10"/>
+<text x="57" y="48">
 &#x27;[&#x27;</text>
 </g>
-<a xlink:href="#rule-nonTerminal" class="link">
+<a class="link" xlink:href="#rule-nonTerminal">
 <g class="nonterminal">
-<rect x="89" y="23" height="22" width="108"/>
-<text x="143" y="39">
+<rect x="89" y="32" height="22" width="108"/>
+<text x="143" y="48">
 nonTerminal</text>
 </g>
 </a>
 <g class="optional">
-<path d=" M 207 34 h 24 m -24 0 a 12 12 0 0 0 12 -12 v 0 a 12 12 0 0 1 12 -12 h 186 m -90 0 l -5 -5 m 0 10 l 5 -5 m 90 0 a 12 12 0 0 1 12 12 v 0 a 12 12 0 0 0 12 12 h -24"/>
+<path d=" M 207 43 h 24 m -24 0 a 12 12 0 0 0 12 -12 v -4 a 12 12 0 0 1 12 -12 h 196 m -95 0 l -5 -5 m 0 10 l 5 -5 m 95 0 a 12 12 0 0 1 12 12 v 4 a 12 12 0 0 0 12 12 h -24"/>
 <g class="repeat">
-<path d=" M 231 34 h 12 m 162 0 h 12 m -12 0 a 12 12 0 0 1 12 12 v 0 a 12 12 0 0 1 -12 12 m 0 0 h -162 m 84 0 l 5 -5 m 0 10 l -5 -5 m -84 0 a 12 12 0 0 1 -12 -12 v 0 a 12 12 0 0 1 12 -12"/>
+<path d=" M 231 43 h 5 h 12 m 162 0 h 12 h 5 m -17 0 a 12 12 0 0 1 12 12 v 0 a 12 12 0 0 1 -12 12 m 0 0 h -162 m 84 0 l 5 -5 m 0 10 l -5 -5 m -84 0 a 12 12 0 0 1 -12 -12 v 0 a 12 12 0 0 1 12 -12"/>
 <g>
 </g>
 <g class="sequence">
 <g class="terminal">
-<rect x="243" y="23" height="22" width="44" rx="10" ry="10"/>
-<text x="265" y="39">
+<rect x="248" y="32" height="22" width="44" rx="10" ry="10"/>
+<text x="270" y="48">
 &#x27;,&#x27;</text>
 </g>
-<a xlink:href="#rule-nonTerminal" class="link">
+<a class="link" xlink:href="#rule-nonTerminal">
 <g class="nonterminal">
-<rect x="297" y="23" height="22" width="108"/>
-<text x="351" y="39">
+<rect x="302" y="32" height="22" width="108"/>
+<text x="356" y="48">
 nonTerminal</text>
 </g>
 </a>
-<path d=" M 287 34 h 10"/>
+<path d=" M 292 43 h 10"/>
 </g>
 </g>
 </g>
 <g class="terminal">
-<rect x="451" y="23" height="22" width="44" rx="10" ry="10"/>
-<text x="473" y="39">
+<rect x="461" y="32" height="22" width="44" rx="10" ry="10"/>
+<text x="483" y="48">
 &#x27;]&#x27;</text>
 </g>
-<path d=" M 79 34 h 10"/>
-<path d=" M 197 34 h 10"/>
-<path d=" M 441 34 h 10"/>
+<path d=" M 79 43 h 10"/>
+<path d=" M 197 43 h 10"/>
+<path d=" M 451 43 h 10"/>
 </g>
-<path d=" M 505 34 h 5 a 5 5 0 0 1 5 -5 a 5 5 0 0 1 5 5 a 5 5 0 0 1 -5 5 a 5 5 0 0 1 -5 -5"/>
-<path d=" M 25 34 h 10"/>
-<path d=" M 495 34 h 10"/>
+<path d=" M 515 43 h 5 a 5 5 0 0 1 5 -5 a 5 5 0 0 1 5 5 a 5 5 0 0 1 -5 5 a 5 5 0 0 1 -5 -5"/>
+<path d=" M 25 43 h 10"/>
+<path d=" M 505 43 h 10"/>
 </g>
 </g>
 </g>
-<g id="rule-reservedDirective" transform="translate(0, 966)">
+<g id="rule-reservedDirective" transform="translate(0, 1004)">
 <text x="10" y="18" style="font:bold 14px monospace;text-anchor:start">reservedDirective</text>
 <g transform="translate(0, 24)">
 <g class="sequence">
-<path d=" M 10 34 a 5 5 0 0 1 5 -5 a 5 5 0 0 1 5 5 a 5 5 0 0 1 -5 5 a 5 5 0 0 1 -5 -5 m 10 0 h 5"/>
+<path d=" M 10 43 a 5 5 0 0 1 5 -5 a 5 5 0 0 1 5 5 a 5 5 0 0 1 -5 5 a 5 5 0 0 1 -5 -5 m 10 0 h 5"/>
 <g class="sequence">
 <g class="terminal">
-<rect x="35" y="23" height="22" width="108" rx="10" ry="10"/>
-<text x="89" y="39">
+<rect x="35" y="32" height="22" width="108" rx="10" ry="10"/>
+<text x="89" y="48">
 &#x27;%reserved&#x27;</text>
 </g>
-<a xlink:href="#rule-reservedEntry" class="link">
+<a class="link" xlink:href="#rule-reservedEntry">
 <g class="nonterminal">
-<rect x="153" y="23" height="22" width="124"/>
-<text x="215" y="39">
+<rect x="153" y="32" height="22" width="124"/>
+<text x="215" y="48">
 reservedEntry</text>
 </g>
 </a>
 <g class="optional">
-<path d=" M 287 34 h 24 m -24 0 a 12 12 0 0 0 12 -12 v 0 a 12 12 0 0 1 12 -12 h 202 m -98 0 l -5 -5 m 0 10 l 5 -5 m 98 0 a 12 12 0 0 1 12 12 v 0 a 12 12 0 0 0 12 12 h -24"/>
+<path d=" M 287 43 h 24 m -24 0 a 12 12 0 0 0 12 -12 v -4 a 12 12 0 0 1 12 -12 h 212 m -103 0 l -5 -5 m 0 10 l 5 -5 m 103 0 a 12 12 0 0 1 12 12 v 4 a 12 12 0 0 0 12 12 h -24"/>
 <g class="repeat">
-<path d=" M 311 34 h 12 m 178 0 h 12 m -12 0 a 12 12 0 0 1 12 12 v 0 a 12 12 0 0 1 -12 12 m 0 0 h -178 m 92 0 l 5 -5 m 0 10 l -5 -5 m -92 0 a 12 12 0 0 1 -12 -12 v 0 a 12 12 0 0 1 12 -12"/>
+<path d=" M 311 43 h 5 h 12 m 178 0 h 12 h 5 m -17 0 a 12 12 0 0 1 12 12 v 0 a 12 12 0 0 1 -12 12 m 0 0 h -178 m 92 0 l 5 -5 m 0 10 l -5 -5 m -92 0 a 12 12 0 0 1 -12 -12 v 0 a 12 12 0 0 1 12 -12"/>
 <g>
 </g>
 <g class="sequence">
 <g class="terminal">
-<rect x="323" y="23" height="22" width="44" rx="10" ry="10"/>
-<text x="345" y="39">
+<rect x="328" y="32" height="22" width="44" rx="10" ry="10"/>
+<text x="350" y="48">
 &#x27;,&#x27;</text>
 </g>
-<a xlink:href="#rule-reservedEntry" class="link">
+<a class="link" xlink:href="#rule-reservedEntry">
 <g class="nonterminal">
-<rect x="377" y="23" height="22" width="124"/>
-<text x="439" y="39">
+<rect x="382" y="32" height="22" width="124"/>
+<text x="444" y="48">
 reservedEntry</text>
 </g>
 </a>
-<path d=" M 367 34 h 10"/>
+<path d=" M 372 43 h 10"/>
 </g>
 </g>
 </g>
-<path d=" M 143 34 h 10"/>
-<path d=" M 277 34 h 10"/>
+<path d=" M 143 43 h 10"/>
+<path d=" M 277 43 h 10"/>
 </g>
-<path d=" M 547 34 h 5 a 5 5 0 0 1 5 -5 a 5 5 0 0 1 5 5 a 5 5 0 0 1 -5 5 a 5 5 0 0 1 -5 -5"/>
-<path d=" M 25 34 h 10"/>
-<path d=" M 537 34 h 10"/>
+<path d=" M 557 43 h 5 a 5 5 0 0 1 5 -5 a 5 5 0 0 1 5 5 a 5 5 0 0 1 -5 5 a 5 5 0 0 1 -5 -5"/>
+<path d=" M 25 43 h 10"/>
+<path d=" M 547 43 h 10"/>
 </g>
 </g>
 </g>
-<g id="rule-reservedEntry" transform="translate(0, 1074)">
+<g id="rule-reservedEntry" transform="translate(0, 1126)">
 <text x="10" y="18" style="font:bold 14px monospace;text-anchor:start">reservedEntry</text>
 <g transform="translate(0, 24)">
 <g class="sequence">
-<path d=" M 10 46 a 5 5 0 0 1 5 -5 a 5 5 0 0 1 5 5 a 5 5 0 0 1 -5 5 a 5 5 0 0 1 -5 -5 m 10 0 h 5"/>
+<path d=" M 10 60 a 5 5 0 0 1 5 -5 a 5 5 0 0 1 5 5 a 5 5 0 0 1 -5 5 a 5 5 0 0 1 -5 -5 m 10 0 h 5"/>
 <g class="sequence">
-<a xlink:href="#rule-nonTerminal" class="link">
+<a class="link" xlink:href="#rule-nonTerminal">
 <g class="nonterminal">
-<rect x="35" y="35" height="22" width="108"/>
-<text x="89" y="51">
+<rect x="35" y="49" height="22" width="108"/>
+<text x="89" y="65">
 nonTerminal</text>
 </g>
 </a>
 <g class="terminal">
-<rect x="153" y="35" height="22" width="44" rx="10" ry="10"/>
-<text x="175" y="51">
+<rect x="153" y="49" height="22" width="44" rx="10" ry="10"/>
+<text x="175" y="65">
 &#x27;:&#x27;</text>
 </g>
 <g class="terminal">
-<rect x="207" y="35" height="22" width="44" rx="10" ry="10"/>
-<text x="229" y="51">
+<rect x="207" y="49" height="22" width="44" rx="10" ry="10"/>
+<text x="229" y="65">
 &#x27;[&#x27;</text>
 </g>
 <g class="optional">
-<path d=" M 261 46 h 24 m -24 0 a 12 12 0 0 0 12 -12 v -12 a 12 12 0 0 1 12 -12 h 512 m -253 0 l -5 -5 m 0 10 l 5 -5 m 253 0 a 12 12 0 0 1 12 12 v 12 a 12 12 0 0 0 12 12 h -24"/>
+<path d=" M 261 60 h 24 m -24 0 a 12 12 0 0 0 12 -12 v -21 a 12 12 0 0 1 12 -12 h 522 m -258 0 l -5 -5 m 0 10 l 5 -5 m 258 0 a 12 12 0 0 1 12 12 v 21 a 12 12 0 0 0 12 12 h -24"/>
 <g class="sequence">
-<a xlink:href="#rule-nonTerminalOrLiteral" class="link">
+<a class="link" xlink:href="#rule-nonTerminalOrLiteral">
 <g class="nonterminal">
-<rect x="285" y="35" height="22" width="188"/>
-<text x="379" y="51">
+<rect x="285" y="49" height="22" width="188"/>
+<text x="379" y="65">
 nonTerminalOrLiteral</text>
 </g>
 </a>
 <g class="optional">
-<path d=" M 483 46 h 24 m -24 0 a 12 12 0 0 0 12 -12 v 0 a 12 12 0 0 1 12 -12 h 266 m -130 0 l -5 -5 m 0 10 l 5 -5 m 130 0 a 12 12 0 0 1 12 12 v 0 a 12 12 0 0 0 12 12 h -24"/>
+<path d=" M 483 60 h 24 m -24 0 a 12 12 0 0 0 12 -12 v -4 a 12 12 0 0 1 12 -12 h 276 m -135 0 l -5 -5 m 0 10 l 5 -5 m 135 0 a 12 12 0 0 1 12 12 v 4 a 12 12 0 0 0 12 12 h -24"/>
 <g class="repeat">
-<path d=" M 507 46 h 12 m 242 0 h 12 m -12 0 a 12 12 0 0 1 12 12 v 0 a 12 12 0 0 1 -12 12 m 0 0 h -242 m 124 0 l 5 -5 m 0 10 l -5 -5 m -124 0 a 12 12 0 0 1 -12 -12 v 0 a 12 12 0 0 1 12 -12"/>
+<path d=" M 507 60 h 5 h 12 m 242 0 h 12 h 5 m -17 0 a 12 12 0 0 1 12 12 v 0 a 12 12 0 0 1 -12 12 m 0 0 h -242 m 124 0 l 5 -5 m 0 10 l -5 -5 m -124 0 a 12 12 0 0 1 -12 -12 v 0 a 12 12 0 0 1 12 -12"/>
 <g>
 </g>
 <g class="sequence">
 <g class="terminal">
-<rect x="519" y="35" height="22" width="44" rx="10" ry="10"/>
-<text x="541" y="51">
+<rect x="524" y="49" height="22" width="44" rx="10" ry="10"/>
+<text x="546" y="65">
 &#x27;,&#x27;</text>
 </g>
-<a xlink:href="#rule-nonTerminalOrLiteral" class="link">
+<a class="link" xlink:href="#rule-nonTerminalOrLiteral">
 <g class="nonterminal">
-<rect x="573" y="35" height="22" width="188"/>
-<text x="667" y="51">
+<rect x="578" y="49" height="22" width="188"/>
+<text x="672" y="65">
 nonTerminalOrLiteral</text>
 </g>
 </a>
-<path d=" M 563 46 h 10"/>
+<path d=" M 568 60 h 10"/>
 </g>
 </g>
 </g>
-<path d=" M 473 46 h 10"/>
+<path d=" M 473 60 h 10"/>
 </g>
 </g>
 <g class="terminal">
-<rect x="831" y="35" height="22" width="44" rx="10" ry="10"/>
-<text x="853" y="51">
+<rect x="841" y="49" height="22" width="44" rx="10" ry="10"/>
+<text x="863" y="65">
 &#x27;]&#x27;</text>
 </g>
-<path d=" M 143 46 h 10"/>
-<path d=" M 197 46 h 10"/>
-<path d=" M 251 46 h 10"/>
-<path d=" M 821 46 h 10"/>
+<path d=" M 143 60 h 10"/>
+<path d=" M 197 60 h 10"/>
+<path d=" M 251 60 h 10"/>
+<path d=" M 831 60 h 10"/>
 </g>
-<path d=" M 885 46 h 5 a 5 5 0 0 1 5 -5 a 5 5 0 0 1 5 5 a 5 5 0 0 1 -5 5 a 5 5 0 0 1 -5 -5"/>
-<path d=" M 25 46 h 10"/>
-<path d=" M 875 46 h 10"/>
+<path d=" M 895 60 h 5 a 5 5 0 0 1 5 -5 a 5 5 0 0 1 5 5 a 5 5 0 0 1 -5 5 a 5 5 0 0 1 -5 -5"/>
+<path d=" M 25 60 h 10"/>
+<path d=" M 885 60 h 10"/>
 </g>
 </g>
 </g>
-<g id="rule-precedencesDirective" transform="translate(0, 1194)">
+<g id="rule-precedencesDirective" transform="translate(0, 1265)">
 <text x="10" y="18" style="font:bold 14px monospace;text-anchor:start">precedencesDirective</text>
 <g transform="translate(0, 24)">
 <g class="sequence">
-<path d=" M 10 34 a 5 5 0 0 1 5 -5 a 5 5 0 0 1 5 5 a 5 5 0 0 1 -5 5 a 5 5 0 0 1 -5 -5 m 10 0 h 5"/>
+<path d=" M 10 43 a 5 5 0 0 1 5 -5 a 5 5 0 0 1 5 5 a 5 5 0 0 1 -5 5 a 5 5 0 0 1 -5 -5 m 10 0 h 5"/>
 <g class="sequence">
 <g class="terminal">
-<rect x="35" y="23" height="22" width="132" rx="10" ry="10"/>
-<text x="101" y="39">
+<rect x="35" y="32" height="22" width="132" rx="10" ry="10"/>
+<text x="101" y="48">
 &#x27;%precedences&#x27;</text>
 </g>
-<a xlink:href="#rule-precedenceGroup" class="link">
+<a class="link" xlink:href="#rule-precedenceGroup">
 <g class="nonterminal">
-<rect x="177" y="23" height="22" width="140"/>
-<text x="247" y="39">
+<rect x="177" y="32" height="22" width="140"/>
+<text x="247" y="48">
 precedenceGroup</text>
 </g>
 </a>
 <g class="optional">
-<path d=" M 327 34 h 24 m -24 0 a 12 12 0 0 0 12 -12 v 0 a 12 12 0 0 1 12 -12 h 218 m -106 0 l -5 -5 m 0 10 l 5 -5 m 106 0 a 12 12 0 0 1 12 12 v 0 a 12 12 0 0 0 12 12 h -24"/>
+<path d=" M 327 43 h 24 m -24 0 a 12 12 0 0 0 12 -12 v -4 a 12 12 0 0 1 12 -12 h 228 m -111 0 l -5 -5 m 0 10 l 5 -5 m 111 0 a 12 12 0 0 1 12 12 v 4 a 12 12 0 0 0 12 12 h -24"/>
 <g class="repeat">
-<path d=" M 351 34 h 12 m 194 0 h 12 m -12 0 a 12 12 0 0 1 12 12 v 0 a 12 12 0 0 1 -12 12 m 0 0 h -194 m 100 0 l 5 -5 m 0 10 l -5 -5 m -100 0 a 12 12 0 0 1 -12 -12 v 0 a 12 12 0 0 1 12 -12"/>
+<path d=" M 351 43 h 5 h 12 m 194 0 h 12 h 5 m -17 0 a 12 12 0 0 1 12 12 v 0 a 12 12 0 0 1 -12 12 m 0 0 h -194 m 100 0 l 5 -5 m 0 10 l -5 -5 m -100 0 a 12 12 0 0 1 -12 -12 v 0 a 12 12 0 0 1 12 -12"/>
 <g>
 </g>
 <g class="sequence">
 <g class="terminal">
-<rect x="363" y="23" height="22" width="44" rx="10" ry="10"/>
-<text x="385" y="39">
+<rect x="368" y="32" height="22" width="44" rx="10" ry="10"/>
+<text x="390" y="48">
 &#x27;,&#x27;</text>
 </g>
-<a xlink:href="#rule-precedenceGroup" class="link">
+<a class="link" xlink:href="#rule-precedenceGroup">
 <g class="nonterminal">
-<rect x="417" y="23" height="22" width="140"/>
-<text x="487" y="39">
+<rect x="422" y="32" height="22" width="140"/>
+<text x="492" y="48">
 precedenceGroup</text>
 </g>
 </a>
-<path d=" M 407 34 h 10"/>
+<path d=" M 412 43 h 10"/>
 </g>
 </g>
 </g>
-<path d=" M 167 34 h 10"/>
-<path d=" M 317 34 h 10"/>
+<path d=" M 167 43 h 10"/>
+<path d=" M 317 43 h 10"/>
 </g>
-<path d=" M 603 34 h 5 a 5 5 0 0 1 5 -5 a 5 5 0 0 1 5 5 a 5 5 0 0 1 -5 5 a 5 5 0 0 1 -5 -5"/>
-<path d=" M 25 34 h 10"/>
-<path d=" M 593 34 h 10"/>
+<path d=" M 613 43 h 5 a 5 5 0 0 1 5 -5 a 5 5 0 0 1 5 5 a 5 5 0 0 1 -5 5 a 5 5 0 0 1 -5 -5"/>
+<path d=" M 25 43 h 10"/>
+<path d=" M 603 43 h 10"/>
 </g>
 </g>
 </g>
-<g id="rule-precedenceGroup" transform="translate(0, 1302)">
+<g id="rule-precedenceGroup" transform="translate(0, 1387)">
 <text x="10" y="18" style="font:bold 14px monospace;text-anchor:start">precedenceGroup</text>
 <g transform="translate(0, 24)">
 <g class="sequence">
-<path d=" M 10 34 a 5 5 0 0 1 5 -5 a 5 5 0 0 1 5 5 a 5 5 0 0 1 -5 5 a 5 5 0 0 1 -5 -5 m 10 0 h 5"/>
+<path d=" M 10 43 a 5 5 0 0 1 5 -5 a 5 5 0 0 1 5 5 a 5 5 0 0 1 -5 5 a 5 5 0 0 1 -5 -5 m 10 0 h 5"/>
 <g class="sequence">
 <g class="terminal">
-<rect x="35" y="23" height="22" width="44" rx="10" ry="10"/>
-<text x="57" y="39">
+<rect x="35" y="32" height="22" width="44" rx="10" ry="10"/>
+<text x="57" y="48">
 &#x27;[&#x27;</text>
 </g>
-<a xlink:href="#rule-nonTerminalOrLiteral" class="link">
+<a class="link" xlink:href="#rule-nonTerminalOrLiteral">
 <g class="nonterminal">
-<rect x="89" y="23" height="22" width="188"/>
-<text x="183" y="39">
+<rect x="89" y="32" height="22" width="188"/>
+<text x="183" y="48">
 nonTerminalOrLiteral</text>
 </g>
 </a>
 <g class="optional">
-<path d=" M 287 34 h 24 m -24 0 a 12 12 0 0 0 12 -12 v 0 a 12 12 0 0 1 12 -12 h 266 m -130 0 l -5 -5 m 0 10 l 5 -5 m 130 0 a 12 12 0 0 1 12 12 v 0 a 12 12 0 0 0 12 12 h -24"/>
+<path d=" M 287 43 h 24 m -24 0 a 12 12 0 0 0 12 -12 v -4 a 12 12 0 0 1 12 -12 h 276 m -135 0 l -5 -5 m 0 10 l 5 -5 m 135 0 a 12 12 0 0 1 12 12 v 4 a 12 12 0 0 0 12 12 h -24"/>
 <g class="repeat">
-<path d=" M 311 34 h 12 m 242 0 h 12 m -12 0 a 12 12 0 0 1 12 12 v 0 a 12 12 0 0 1 -12 12 m 0 0 h -242 m 124 0 l 5 -5 m 0 10 l -5 -5 m -124 0 a 12 12 0 0 1 -12 -12 v 0 a 12 12 0 0 1 12 -12"/>
+<path d=" M 311 43 h 5 h 12 m 242 0 h 12 h 5 m -17 0 a 12 12 0 0 1 12 12 v 0 a 12 12 0 0 1 -12 12 m 0 0 h -242 m 124 0 l 5 -5 m 0 10 l -5 -5 m -124 0 a 12 12 0 0 1 -12 -12 v 0 a 12 12 0 0 1 12 -12"/>
 <g>
 </g>
 <g class="sequence">
 <g class="terminal">
-<rect x="323" y="23" height="22" width="44" rx="10" ry="10"/>
-<text x="345" y="39">
+<rect x="328" y="32" height="22" width="44" rx="10" ry="10"/>
+<text x="350" y="48">
 &#x27;,&#x27;</text>
 </g>
-<a xlink:href="#rule-nonTerminalOrLiteral" class="link">
+<a class="link" xlink:href="#rule-nonTerminalOrLiteral">
 <g class="nonterminal">
-<rect x="377" y="23" height="22" width="188"/>
-<text x="471" y="39">
+<rect x="382" y="32" height="22" width="188"/>
+<text x="476" y="48">
 nonTerminalOrLiteral</text>
 </g>
 </a>
-<path d=" M 367 34 h 10"/>
+<path d=" M 372 43 h 10"/>
 </g>
 </g>
 </g>
 <g class="terminal">
-<rect x="611" y="23" height="22" width="44" rx="10" ry="10"/>
-<text x="633" y="39">
+<rect x="621" y="32" height="22" width="44" rx="10" ry="10"/>
+<text x="643" y="48">
 &#x27;]&#x27;</text>
 </g>
-<path d=" M 79 34 h 10"/>
-<path d=" M 277 34 h 10"/>
-<path d=" M 601 34 h 10"/>
+<path d=" M 79 43 h 10"/>
+<path d=" M 277 43 h 10"/>
+<path d=" M 611 43 h 10"/>
 </g>
-<path d=" M 665 34 h 5 a 5 5 0 0 1 5 -5 a 5 5 0 0 1 5 5 a 5 5 0 0 1 -5 5 a 5 5 0 0 1 -5 -5"/>
-<path d=" M 25 34 h 10"/>
-<path d=" M 655 34 h 10"/>
+<path d=" M 675 43 h 5 a 5 5 0 0 1 5 -5 a 5 5 0 0 1 5 5 a 5 5 0 0 1 -5 5 a 5 5 0 0 1 -5 -5"/>
+<path d=" M 25 43 h 10"/>
+<path d=" M 665 43 h 10"/>
 </g>
 </g>
 </g>
-<g id="rule-nonTerminalOrLiteral" transform="translate(0, 1410)">
+<g id="rule-nonTerminalOrLiteral" transform="translate(0, 1509)">
 <text x="10" y="18" style="font:bold 14px monospace;text-anchor:start">nonTerminalOrLiteral</text>
 <g transform="translate(0, 24)">
 <g class="sequence">
 <path d=" M 10 21 a 5 5 0 0 1 5 -5 a 5 5 0 0 1 5 5 a 5 5 0 0 1 -5 5 a 5 5 0 0 1 -5 -5 m 10 0 h 5"/>
 <g class="choice">
 <path d=" M 35 21 h 24 m 108 0 h 24"/>
-<a xlink:href="#rule-nonTerminal" class="link">
+<a class="link" xlink:href="#rule-nonTerminal">
 <g class="nonterminal">
 <rect x="59" y="10" height="22" width="108"/>
 <text x="113" y="26">
@@ -618,7 +844,7 @@ nonTerminal</text>
 </a>
 <path d=" M 35 21 a 12 12 0 0 1 12 12 v 9 m 132 0 v -9 a 12 12 0 0 1 12 -12"/>
 <path d=" M 47 42 v 0 a 12 12 0 0 0 12 12 m 76 0 h 32 a 12 12 0 0 0 12 -12 v 0"/>
-<a xlink:href="#rule-literal" class="link">
+<a class="link" xlink:href="#rule-literal">
 <g class="nonterminal">
 <rect x="59" y="43" height="22" width="76"/>
 <text x="97" y="59">
@@ -632,214 +858,214 @@ literal</text>
 </g>
 </g>
 </g>
-<g id="rule-inlineDirective" transform="translate(0, 1525)">
+<g id="rule-inlineDirective" transform="translate(0, 1624)">
 <text x="10" y="18" style="font:bold 14px monospace;text-anchor:start">inlineDirective</text>
 <g transform="translate(0, 24)">
 <g class="sequence">
-<path d=" M 10 34 a 5 5 0 0 1 5 -5 a 5 5 0 0 1 5 5 a 5 5 0 0 1 -5 5 a 5 5 0 0 1 -5 -5 m 10 0 h 5"/>
+<path d=" M 10 43 a 5 5 0 0 1 5 -5 a 5 5 0 0 1 5 5 a 5 5 0 0 1 -5 5 a 5 5 0 0 1 -5 -5 m 10 0 h 5"/>
 <g class="sequence">
 <g class="terminal">
-<rect x="35" y="23" height="22" width="92" rx="10" ry="10"/>
-<text x="81" y="39">
+<rect x="35" y="32" height="22" width="92" rx="10" ry="10"/>
+<text x="81" y="48">
 &#x27;%inline&#x27;</text>
 </g>
-<a xlink:href="#rule-nonTerminal" class="link">
+<a class="link" xlink:href="#rule-nonTerminal">
 <g class="nonterminal">
-<rect x="137" y="23" height="22" width="108"/>
-<text x="191" y="39">
+<rect x="137" y="32" height="22" width="108"/>
+<text x="191" y="48">
 nonTerminal</text>
 </g>
 </a>
 <g class="optional">
-<path d=" M 255 34 h 24 m -24 0 a 12 12 0 0 0 12 -12 v 0 a 12 12 0 0 1 12 -12 h 186 m -90 0 l -5 -5 m 0 10 l 5 -5 m 90 0 a 12 12 0 0 1 12 12 v 0 a 12 12 0 0 0 12 12 h -24"/>
+<path d=" M 255 43 h 24 m -24 0 a 12 12 0 0 0 12 -12 v -4 a 12 12 0 0 1 12 -12 h 196 m -95 0 l -5 -5 m 0 10 l 5 -5 m 95 0 a 12 12 0 0 1 12 12 v 4 a 12 12 0 0 0 12 12 h -24"/>
 <g class="repeat">
-<path d=" M 279 34 h 12 m 162 0 h 12 m -12 0 a 12 12 0 0 1 12 12 v 0 a 12 12 0 0 1 -12 12 m 0 0 h -162 m 84 0 l 5 -5 m 0 10 l -5 -5 m -84 0 a 12 12 0 0 1 -12 -12 v 0 a 12 12 0 0 1 12 -12"/>
+<path d=" M 279 43 h 5 h 12 m 162 0 h 12 h 5 m -17 0 a 12 12 0 0 1 12 12 v 0 a 12 12 0 0 1 -12 12 m 0 0 h -162 m 84 0 l 5 -5 m 0 10 l -5 -5 m -84 0 a 12 12 0 0 1 -12 -12 v 0 a 12 12 0 0 1 12 -12"/>
 <g>
 </g>
 <g class="sequence">
 <g class="terminal">
-<rect x="291" y="23" height="22" width="44" rx="10" ry="10"/>
-<text x="313" y="39">
+<rect x="296" y="32" height="22" width="44" rx="10" ry="10"/>
+<text x="318" y="48">
 &#x27;,&#x27;</text>
 </g>
-<a xlink:href="#rule-nonTerminal" class="link">
+<a class="link" xlink:href="#rule-nonTerminal">
 <g class="nonterminal">
-<rect x="345" y="23" height="22" width="108"/>
-<text x="399" y="39">
+<rect x="350" y="32" height="22" width="108"/>
+<text x="404" y="48">
 nonTerminal</text>
 </g>
 </a>
-<path d=" M 335 34 h 10"/>
+<path d=" M 340 43 h 10"/>
 </g>
 </g>
 </g>
-<path d=" M 127 34 h 10"/>
-<path d=" M 245 34 h 10"/>
+<path d=" M 127 43 h 10"/>
+<path d=" M 245 43 h 10"/>
 </g>
-<path d=" M 499 34 h 5 a 5 5 0 0 1 5 -5 a 5 5 0 0 1 5 5 a 5 5 0 0 1 -5 5 a 5 5 0 0 1 -5 -5"/>
-<path d=" M 25 34 h 10"/>
-<path d=" M 489 34 h 10"/>
+<path d=" M 509 43 h 5 a 5 5 0 0 1 5 -5 a 5 5 0 0 1 5 5 a 5 5 0 0 1 -5 5 a 5 5 0 0 1 -5 -5"/>
+<path d=" M 25 43 h 10"/>
+<path d=" M 499 43 h 10"/>
 </g>
 </g>
 </g>
-<g id="rule-externalsDirective" transform="translate(0, 1633)">
+<g id="rule-externalsDirective" transform="translate(0, 1746)">
 <text x="10" y="18" style="font:bold 14px monospace;text-anchor:start">externalsDirective</text>
 <g transform="translate(0, 24)">
 <g class="sequence">
-<path d=" M 10 34 a 5 5 0 0 1 5 -5 a 5 5 0 0 1 5 5 a 5 5 0 0 1 -5 5 a 5 5 0 0 1 -5 -5 m 10 0 h 5"/>
+<path d=" M 10 43 a 5 5 0 0 1 5 -5 a 5 5 0 0 1 5 5 a 5 5 0 0 1 -5 5 a 5 5 0 0 1 -5 -5 m 10 0 h 5"/>
 <g class="sequence">
 <g class="terminal">
-<rect x="35" y="23" height="22" width="116" rx="10" ry="10"/>
-<text x="93" y="39">
+<rect x="35" y="32" height="22" width="116" rx="10" ry="10"/>
+<text x="93" y="48">
 &#x27;%externals&#x27;</text>
 </g>
-<a xlink:href="#rule-nonTerminalOrLiteral" class="link">
+<a class="link" xlink:href="#rule-nonTerminalOrLiteral">
 <g class="nonterminal">
-<rect x="161" y="23" height="22" width="188"/>
-<text x="255" y="39">
+<rect x="161" y="32" height="22" width="188"/>
+<text x="255" y="48">
 nonTerminalOrLiteral</text>
 </g>
 </a>
 <g class="optional">
-<path d=" M 359 34 h 24 m -24 0 a 12 12 0 0 0 12 -12 v 0 a 12 12 0 0 1 12 -12 h 266 m -130 0 l -5 -5 m 0 10 l 5 -5 m 130 0 a 12 12 0 0 1 12 12 v 0 a 12 12 0 0 0 12 12 h -24"/>
+<path d=" M 359 43 h 24 m -24 0 a 12 12 0 0 0 12 -12 v -4 a 12 12 0 0 1 12 -12 h 276 m -135 0 l -5 -5 m 0 10 l 5 -5 m 135 0 a 12 12 0 0 1 12 12 v 4 a 12 12 0 0 0 12 12 h -24"/>
 <g class="repeat">
-<path d=" M 383 34 h 12 m 242 0 h 12 m -12 0 a 12 12 0 0 1 12 12 v 0 a 12 12 0 0 1 -12 12 m 0 0 h -242 m 124 0 l 5 -5 m 0 10 l -5 -5 m -124 0 a 12 12 0 0 1 -12 -12 v 0 a 12 12 0 0 1 12 -12"/>
+<path d=" M 383 43 h 5 h 12 m 242 0 h 12 h 5 m -17 0 a 12 12 0 0 1 12 12 v 0 a 12 12 0 0 1 -12 12 m 0 0 h -242 m 124 0 l 5 -5 m 0 10 l -5 -5 m -124 0 a 12 12 0 0 1 -12 -12 v 0 a 12 12 0 0 1 12 -12"/>
 <g>
 </g>
 <g class="sequence">
 <g class="terminal">
-<rect x="395" y="23" height="22" width="44" rx="10" ry="10"/>
-<text x="417" y="39">
+<rect x="400" y="32" height="22" width="44" rx="10" ry="10"/>
+<text x="422" y="48">
 &#x27;,&#x27;</text>
 </g>
-<a xlink:href="#rule-nonTerminalOrLiteral" class="link">
+<a class="link" xlink:href="#rule-nonTerminalOrLiteral">
 <g class="nonterminal">
-<rect x="449" y="23" height="22" width="188"/>
-<text x="543" y="39">
+<rect x="454" y="32" height="22" width="188"/>
+<text x="548" y="48">
 nonTerminalOrLiteral</text>
 </g>
 </a>
-<path d=" M 439 34 h 10"/>
+<path d=" M 444 43 h 10"/>
 </g>
 </g>
 </g>
-<path d=" M 151 34 h 10"/>
-<path d=" M 349 34 h 10"/>
+<path d=" M 151 43 h 10"/>
+<path d=" M 349 43 h 10"/>
 </g>
-<path d=" M 683 34 h 5 a 5 5 0 0 1 5 -5 a 5 5 0 0 1 5 5 a 5 5 0 0 1 -5 5 a 5 5 0 0 1 -5 -5"/>
-<path d=" M 25 34 h 10"/>
-<path d=" M 673 34 h 10"/>
+<path d=" M 693 43 h 5 a 5 5 0 0 1 5 -5 a 5 5 0 0 1 5 5 a 5 5 0 0 1 -5 5 a 5 5 0 0 1 -5 -5"/>
+<path d=" M 25 43 h 10"/>
+<path d=" M 683 43 h 10"/>
 </g>
 </g>
 </g>
-<g id="rule-supertypesDirective" transform="translate(0, 1741)">
+<g id="rule-supertypesDirective" transform="translate(0, 1868)">
 <text x="10" y="18" style="font:bold 14px monospace;text-anchor:start">supertypesDirective</text>
 <g transform="translate(0, 24)">
 <g class="sequence">
-<path d=" M 10 34 a 5 5 0 0 1 5 -5 a 5 5 0 0 1 5 5 a 5 5 0 0 1 -5 5 a 5 5 0 0 1 -5 -5 m 10 0 h 5"/>
+<path d=" M 10 43 a 5 5 0 0 1 5 -5 a 5 5 0 0 1 5 5 a 5 5 0 0 1 -5 5 a 5 5 0 0 1 -5 -5 m 10 0 h 5"/>
 <g class="sequence">
 <g class="terminal">
-<rect x="35" y="23" height="22" width="124" rx="10" ry="10"/>
-<text x="97" y="39">
+<rect x="35" y="32" height="22" width="124" rx="10" ry="10"/>
+<text x="97" y="48">
 &#x27;%supertypes&#x27;</text>
 </g>
-<a xlink:href="#rule-nonTerminal" class="link">
+<a class="link" xlink:href="#rule-nonTerminal">
 <g class="nonterminal">
-<rect x="169" y="23" height="22" width="108"/>
-<text x="223" y="39">
+<rect x="169" y="32" height="22" width="108"/>
+<text x="223" y="48">
 nonTerminal</text>
 </g>
 </a>
 <g class="optional">
-<path d=" M 287 34 h 24 m -24 0 a 12 12 0 0 0 12 -12 v 0 a 12 12 0 0 1 12 -12 h 186 m -90 0 l -5 -5 m 0 10 l 5 -5 m 90 0 a 12 12 0 0 1 12 12 v 0 a 12 12 0 0 0 12 12 h -24"/>
+<path d=" M 287 43 h 24 m -24 0 a 12 12 0 0 0 12 -12 v -4 a 12 12 0 0 1 12 -12 h 196 m -95 0 l -5 -5 m 0 10 l 5 -5 m 95 0 a 12 12 0 0 1 12 12 v 4 a 12 12 0 0 0 12 12 h -24"/>
 <g class="repeat">
-<path d=" M 311 34 h 12 m 162 0 h 12 m -12 0 a 12 12 0 0 1 12 12 v 0 a 12 12 0 0 1 -12 12 m 0 0 h -162 m 84 0 l 5 -5 m 0 10 l -5 -5 m -84 0 a 12 12 0 0 1 -12 -12 v 0 a 12 12 0 0 1 12 -12"/>
+<path d=" M 311 43 h 5 h 12 m 162 0 h 12 h 5 m -17 0 a 12 12 0 0 1 12 12 v 0 a 12 12 0 0 1 -12 12 m 0 0 h -162 m 84 0 l 5 -5 m 0 10 l -5 -5 m -84 0 a 12 12 0 0 1 -12 -12 v 0 a 12 12 0 0 1 12 -12"/>
 <g>
 </g>
 <g class="sequence">
 <g class="terminal">
-<rect x="323" y="23" height="22" width="44" rx="10" ry="10"/>
-<text x="345" y="39">
+<rect x="328" y="32" height="22" width="44" rx="10" ry="10"/>
+<text x="350" y="48">
 &#x27;,&#x27;</text>
 </g>
-<a xlink:href="#rule-nonTerminal" class="link">
+<a class="link" xlink:href="#rule-nonTerminal">
 <g class="nonterminal">
-<rect x="377" y="23" height="22" width="108"/>
-<text x="431" y="39">
+<rect x="382" y="32" height="22" width="108"/>
+<text x="436" y="48">
 nonTerminal</text>
 </g>
 </a>
-<path d=" M 367 34 h 10"/>
+<path d=" M 372 43 h 10"/>
 </g>
 </g>
 </g>
-<path d=" M 159 34 h 10"/>
-<path d=" M 277 34 h 10"/>
+<path d=" M 159 43 h 10"/>
+<path d=" M 277 43 h 10"/>
 </g>
-<path d=" M 531 34 h 5 a 5 5 0 0 1 5 -5 a 5 5 0 0 1 5 5 a 5 5 0 0 1 -5 5 a 5 5 0 0 1 -5 -5"/>
-<path d=" M 25 34 h 10"/>
-<path d=" M 521 34 h 10"/>
+<path d=" M 541 43 h 5 a 5 5 0 0 1 5 -5 a 5 5 0 0 1 5 5 a 5 5 0 0 1 -5 5 a 5 5 0 0 1 -5 -5"/>
+<path d=" M 25 43 h 10"/>
+<path d=" M 531 43 h 10"/>
 </g>
 </g>
 </g>
-<g id="rule-extrasDirective" transform="translate(0, 1849)">
+<g id="rule-extrasDirective" transform="translate(0, 1990)">
 <text x="10" y="18" style="font:bold 14px monospace;text-anchor:start">extrasDirective</text>
 <g transform="translate(0, 24)">
 <g class="sequence">
-<path d=" M 10 34 a 5 5 0 0 1 5 -5 a 5 5 0 0 1 5 5 a 5 5 0 0 1 -5 5 a 5 5 0 0 1 -5 -5 m 10 0 h 5"/>
+<path d=" M 10 43 a 5 5 0 0 1 5 -5 a 5 5 0 0 1 5 5 a 5 5 0 0 1 -5 5 a 5 5 0 0 1 -5 -5 m 10 0 h 5"/>
 <g class="sequence">
 <g class="terminal">
-<rect x="35" y="23" height="22" width="92" rx="10" ry="10"/>
-<text x="81" y="39">
+<rect x="35" y="32" height="22" width="92" rx="10" ry="10"/>
+<text x="81" y="48">
 &#x27;%extras&#x27;</text>
 </g>
-<a xlink:href="#rule-extrasItem" class="link">
+<a class="link" xlink:href="#rule-extrasItem">
 <g class="nonterminal">
-<rect x="137" y="23" height="22" width="100"/>
-<text x="187" y="39">
+<rect x="137" y="32" height="22" width="100"/>
+<text x="187" y="48">
 extrasItem</text>
 </g>
 </a>
 <g class="optional">
-<path d=" M 247 34 h 24 m -24 0 a 12 12 0 0 0 12 -12 v 0 a 12 12 0 0 1 12 -12 h 178 m -86 0 l -5 -5 m 0 10 l 5 -5 m 86 0 a 12 12 0 0 1 12 12 v 0 a 12 12 0 0 0 12 12 h -24"/>
+<path d=" M 247 43 h 24 m -24 0 a 12 12 0 0 0 12 -12 v -4 a 12 12 0 0 1 12 -12 h 188 m -91 0 l -5 -5 m 0 10 l 5 -5 m 91 0 a 12 12 0 0 1 12 12 v 4 a 12 12 0 0 0 12 12 h -24"/>
 <g class="repeat">
-<path d=" M 271 34 h 12 m 154 0 h 12 m -12 0 a 12 12 0 0 1 12 12 v 0 a 12 12 0 0 1 -12 12 m 0 0 h -154 m 80 0 l 5 -5 m 0 10 l -5 -5 m -80 0 a 12 12 0 0 1 -12 -12 v 0 a 12 12 0 0 1 12 -12"/>
+<path d=" M 271 43 h 5 h 12 m 154 0 h 12 h 5 m -17 0 a 12 12 0 0 1 12 12 v 0 a 12 12 0 0 1 -12 12 m 0 0 h -154 m 80 0 l 5 -5 m 0 10 l -5 -5 m -80 0 a 12 12 0 0 1 -12 -12 v 0 a 12 12 0 0 1 12 -12"/>
 <g>
 </g>
 <g class="sequence">
 <g class="terminal">
-<rect x="283" y="23" height="22" width="44" rx="10" ry="10"/>
-<text x="305" y="39">
+<rect x="288" y="32" height="22" width="44" rx="10" ry="10"/>
+<text x="310" y="48">
 &#x27;,&#x27;</text>
 </g>
-<a xlink:href="#rule-extrasItem" class="link">
+<a class="link" xlink:href="#rule-extrasItem">
 <g class="nonterminal">
-<rect x="337" y="23" height="22" width="100"/>
-<text x="387" y="39">
+<rect x="342" y="32" height="22" width="100"/>
+<text x="392" y="48">
 extrasItem</text>
 </g>
 </a>
-<path d=" M 327 34 h 10"/>
+<path d=" M 332 43 h 10"/>
 </g>
 </g>
 </g>
-<path d=" M 127 34 h 10"/>
-<path d=" M 237 34 h 10"/>
+<path d=" M 127 43 h 10"/>
+<path d=" M 237 43 h 10"/>
 </g>
-<path d=" M 483 34 h 5 a 5 5 0 0 1 5 -5 a 5 5 0 0 1 5 5 a 5 5 0 0 1 -5 5 a 5 5 0 0 1 -5 -5"/>
-<path d=" M 25 34 h 10"/>
-<path d=" M 473 34 h 10"/>
+<path d=" M 493 43 h 5 a 5 5 0 0 1 5 -5 a 5 5 0 0 1 5 5 a 5 5 0 0 1 -5 5 a 5 5 0 0 1 -5 -5"/>
+<path d=" M 25 43 h 10"/>
+<path d=" M 483 43 h 10"/>
 </g>
 </g>
 </g>
-<g id="rule-extrasItem" transform="translate(0, 1957)">
+<g id="rule-extrasItem" transform="translate(0, 2112)">
 <text x="10" y="18" style="font:bold 14px monospace;text-anchor:start">extrasItem</text>
 <g transform="translate(0, 24)">
 <g class="sequence">
 <path d=" M 10 21 a 5 5 0 0 1 5 -5 a 5 5 0 0 1 5 5 a 5 5 0 0 1 -5 5 a 5 5 0 0 1 -5 -5 m 10 0 h 5"/>
 <g class="choice">
 <path d=" M 35 21 h 24 m 76 0 h 56 m -25 0 l -5 -5 m 0 10 l 5 -5 m 25 0"/>
-<a xlink:href="#rule-pattern" class="link">
+<a class="link" xlink:href="#rule-pattern">
 <g class="nonterminal">
 <rect x="59" y="10" height="22" width="76"/>
 <text x="97" y="26">
@@ -848,7 +1074,7 @@ pattern</text>
 </a>
 <path d=" M 35 21 a 12 12 0 0 1 12 12 v 9 m 132 0 v -9 a 12 12 0 0 1 12 -12"/>
 <path d=" M 47 42 v 0 a 12 12 0 0 0 12 12 m 108 0 h 0 a 12 12 0 0 0 12 -12 v 0"/>
-<a xlink:href="#rule-nonTerminal" class="link">
+<a class="link" xlink:href="#rule-nonTerminal">
 <g class="nonterminal">
 <rect x="59" y="43" height="22" width="108"/>
 <text x="113" y="59">
@@ -862,13 +1088,13 @@ nonTerminal</text>
 </g>
 </g>
 </g>
-<g id="rule-rule" transform="translate(0, 2072)">
+<g id="rule-rule" transform="translate(0, 2227)">
 <text x="10" y="18" style="font:bold 14px monospace;text-anchor:start">rule</text>
 <g transform="translate(0, 24)">
 <g class="sequence">
 <path d=" M 10 21 a 5 5 0 0 1 5 -5 a 5 5 0 0 1 5 5 a 5 5 0 0 1 -5 5 a 5 5 0 0 1 -5 -5 m 10 0 h 5"/>
 <g class="sequence">
-<a xlink:href="#rule-nonTerminal" class="link">
+<a class="link" xlink:href="#rule-nonTerminal">
 <g class="nonterminal">
 <rect x="35" y="10" height="22" width="108"/>
 <text x="89" y="26">
@@ -880,7 +1106,7 @@ nonTerminal</text>
 <text x="179" y="26">
 &#x27;-&gt;&#x27;</text>
 </g>
-<a xlink:href="#rule-ruleBody" class="link">
+<a class="link" xlink:href="#rule-ruleBody">
 <g class="nonterminal">
 <rect x="215" y="10" height="22" width="84"/>
 <text x="257" y="26">
@@ -902,203 +1128,203 @@ ruleBody</text>
 </g>
 </g>
 </g>
-<g id="rule-ruleBody" transform="translate(0, 2154)">
+<g id="rule-ruleBody" transform="translate(0, 2309)">
 <text x="10" y="18" style="font:bold 14px monospace;text-anchor:start">ruleBody</text>
 <g transform="translate(0, 24)">
 <g class="sequence">
-<path d=" M 10 34 a 5 5 0 0 1 5 -5 a 5 5 0 0 1 5 5 a 5 5 0 0 1 -5 5 a 5 5 0 0 1 -5 -5 m 10 0 h 5"/>
+<path d=" M 10 43 a 5 5 0 0 1 5 -5 a 5 5 0 0 1 5 5 a 5 5 0 0 1 -5 5 a 5 5 0 0 1 -5 -5 m 10 0 h 5"/>
 <g class="sequence">
-<a xlink:href="#rule-symbolSeq" class="link">
+<a class="link" xlink:href="#rule-symbolSeq">
 <g class="nonterminal">
-<rect x="35" y="23" height="22" width="92"/>
-<text x="81" y="39">
+<rect x="35" y="32" height="22" width="92"/>
+<text x="81" y="48">
 symbolSeq</text>
 </g>
 </a>
 <g class="optional">
-<path d=" M 137 34 h 24 m -24 0 a 12 12 0 0 0 12 -12 v 0 a 12 12 0 0 1 12 -12 h 170 m -82 0 l -5 -5 m 0 10 l 5 -5 m 82 0 a 12 12 0 0 1 12 12 v 0 a 12 12 0 0 0 12 12 h -24"/>
+<path d=" M 137 43 h 24 m -24 0 a 12 12 0 0 0 12 -12 v -4 a 12 12 0 0 1 12 -12 h 180 m -87 0 l -5 -5 m 0 10 l 5 -5 m 87 0 a 12 12 0 0 1 12 12 v 4 a 12 12 0 0 0 12 12 h -24"/>
 <g class="repeat">
-<path d=" M 161 34 h 12 m 146 0 h 12 m -12 0 a 12 12 0 0 1 12 12 v 0 a 12 12 0 0 1 -12 12 m 0 0 h -146 m 76 0 l 5 -5 m 0 10 l -5 -5 m -76 0 a 12 12 0 0 1 -12 -12 v 0 a 12 12 0 0 1 12 -12"/>
+<path d=" M 161 43 h 5 h 12 m 146 0 h 12 h 5 m -17 0 a 12 12 0 0 1 12 12 v 0 a 12 12 0 0 1 -12 12 m 0 0 h -146 m 76 0 l 5 -5 m 0 10 l -5 -5 m -76 0 a 12 12 0 0 1 -12 -12 v 0 a 12 12 0 0 1 12 -12"/>
 <g>
 </g>
 <g class="sequence">
 <g class="terminal">
-<rect x="173" y="23" height="22" width="44" rx="10" ry="10"/>
-<text x="195" y="39">
+<rect x="178" y="32" height="22" width="44" rx="10" ry="10"/>
+<text x="200" y="48">
 &#x27;|&#x27;</text>
 </g>
-<a xlink:href="#rule-symbolSeq" class="link">
+<a class="link" xlink:href="#rule-symbolSeq">
 <g class="nonterminal">
-<rect x="227" y="23" height="22" width="92"/>
-<text x="273" y="39">
+<rect x="232" y="32" height="22" width="92"/>
+<text x="278" y="48">
 symbolSeq</text>
 </g>
 </a>
-<path d=" M 217 34 h 10"/>
+<path d=" M 222 43 h 10"/>
 </g>
 </g>
 </g>
-<path d=" M 127 34 h 10"/>
+<path d=" M 127 43 h 10"/>
 </g>
-<path d=" M 365 34 h 5 a 5 5 0 0 1 5 -5 a 5 5 0 0 1 5 5 a 5 5 0 0 1 -5 5 a 5 5 0 0 1 -5 -5"/>
-<path d=" M 25 34 h 10"/>
-<path d=" M 355 34 h 10"/>
+<path d=" M 375 43 h 5 a 5 5 0 0 1 5 -5 a 5 5 0 0 1 5 5 a 5 5 0 0 1 -5 5 a 5 5 0 0 1 -5 -5"/>
+<path d=" M 25 43 h 10"/>
+<path d=" M 365 43 h 10"/>
 </g>
 </g>
 </g>
-<g id="rule-symbolSeq" transform="translate(0, 2262)">
+<g id="rule-symbolSeq" transform="translate(0, 2431)">
 <text x="10" y="18" style="font:bold 14px monospace;text-anchor:start">symbolSeq</text>
 <g transform="translate(0, 24)">
 <g class="sequence">
-<path d=" M 10 34 a 5 5 0 0 1 5 -5 a 5 5 0 0 1 5 5 a 5 5 0 0 1 -5 5 a 5 5 0 0 1 -5 -5 m 10 0 h 5"/>
+<path d=" M 10 39 a 5 5 0 0 1 5 -5 a 5 5 0 0 1 5 5 a 5 5 0 0 1 -5 5 a 5 5 0 0 1 -5 -5 m 10 0 h 5"/>
 <g class="sequence">
 <g class="repeat">
-<path d=" M 35 34 h 12 m 68 0 h 12 m -12 0 a 12 12 0 0 1 12 12 v 0 a 12 12 0 0 1 -12 12 m 0 0 h -68 m 37 0 l 5 -5 m 0 10 l -5 -5 m -37 0 a 12 12 0 0 1 -12 -12 v 0 a 12 12 0 0 1 12 -12"/>
+<path d=" M 35 39 h 5 h 12 m 68 0 h 12 h 5 m -17 0 a 12 12 0 0 1 12 12 v 0 a 12 12 0 0 1 -12 12 m 0 0 h -68 m 37 0 l 5 -5 m 0 10 l -5 -5 m -37 0 a 12 12 0 0 1 -12 -12 v 0 a 12 12 0 0 1 12 -12"/>
 <g>
 </g>
-<a xlink:href="#rule-symbol" class="link">
+<a class="link" xlink:href="#rule-symbol">
 <g class="nonterminal">
-<rect x="47" y="23" height="22" width="68"/>
-<text x="81" y="39">
+<rect x="52" y="28" height="22" width="68"/>
+<text x="86" y="44">
 symbol</text>
 </g>
 </a>
 </g>
 <g class="optional">
-<path d=" M 137 34 h 24 m -24 0 a 12 12 0 0 0 12 -12 v 0 a 12 12 0 0 1 12 -12 h 132 m -63 0 l -5 -5 m 0 10 l 5 -5 m 63 0 a 12 12 0 0 1 12 12 v 0 a 12 12 0 0 0 12 12 h -24"/>
-<a xlink:href="#rule-precAnnotation" class="link">
+<path d=" M 147 39 h 24 m -24 0 a 12 12 0 0 0 12 -12 v 0 a 12 12 0 0 1 12 -12 h 132 m -63 0 l -5 -5 m 0 10 l 5 -5 m 63 0 a 12 12 0 0 1 12 12 v 0 a 12 12 0 0 0 12 12 h -24"/>
+<a class="link" xlink:href="#rule-precAnnotation">
 <g class="nonterminal">
-<rect x="161" y="23" height="22" width="132"/>
-<text x="227" y="39">
+<rect x="171" y="28" height="22" width="132"/>
+<text x="237" y="44">
 precAnnotation</text>
 </g>
 </a>
 </g>
-<path d=" M 127 34 h 10"/>
+<path d=" M 137 39 h 10"/>
 </g>
-<path d=" M 327 34 h 5 a 5 5 0 0 1 5 -5 a 5 5 0 0 1 5 5 a 5 5 0 0 1 -5 5 a 5 5 0 0 1 -5 -5"/>
-<path d=" M 25 34 h 10"/>
-<path d=" M 317 34 h 10"/>
+<path d=" M 337 39 h 5 a 5 5 0 0 1 5 -5 a 5 5 0 0 1 5 5 a 5 5 0 0 1 -5 5 a 5 5 0 0 1 -5 -5"/>
+<path d=" M 25 39 h 10"/>
+<path d=" M 327 39 h 10"/>
 </g>
 </g>
 </g>
-<g id="rule-ruleBodyInner" transform="translate(0, 2370)">
+<g id="rule-ruleBodyInner" transform="translate(0, 2549)">
 <text x="10" y="18" style="font:bold 14px monospace;text-anchor:start">ruleBodyInner</text>
 <g transform="translate(0, 24)">
 <g class="sequence">
-<path d=" M 10 34 a 5 5 0 0 1 5 -5 a 5 5 0 0 1 5 5 a 5 5 0 0 1 -5 5 a 5 5 0 0 1 -5 -5 m 10 0 h 5"/>
+<path d=" M 10 43 a 5 5 0 0 1 5 -5 a 5 5 0 0 1 5 5 a 5 5 0 0 1 -5 5 a 5 5 0 0 1 -5 -5 m 10 0 h 5"/>
 <g class="sequence">
-<a xlink:href="#rule-symbolSeqInner" class="link">
+<a class="link" xlink:href="#rule-symbolSeqInner">
 <g class="nonterminal">
-<rect x="35" y="23" height="22" width="132"/>
-<text x="101" y="39">
+<rect x="35" y="32" height="22" width="132"/>
+<text x="101" y="48">
 symbolSeqInner</text>
 </g>
 </a>
 <g class="optional">
-<path d=" M 177 34 h 24 m -24 0 a 12 12 0 0 0 12 -12 v 0 a 12 12 0 0 1 12 -12 h 210 m -102 0 l -5 -5 m 0 10 l 5 -5 m 102 0 a 12 12 0 0 1 12 12 v 0 a 12 12 0 0 0 12 12 h -24"/>
+<path d=" M 177 43 h 24 m -24 0 a 12 12 0 0 0 12 -12 v -4 a 12 12 0 0 1 12 -12 h 220 m -107 0 l -5 -5 m 0 10 l 5 -5 m 107 0 a 12 12 0 0 1 12 12 v 4 a 12 12 0 0 0 12 12 h -24"/>
 <g class="repeat">
-<path d=" M 201 34 h 12 m 186 0 h 12 m -12 0 a 12 12 0 0 1 12 12 v 0 a 12 12 0 0 1 -12 12 m 0 0 h -186 m 96 0 l 5 -5 m 0 10 l -5 -5 m -96 0 a 12 12 0 0 1 -12 -12 v 0 a 12 12 0 0 1 12 -12"/>
+<path d=" M 201 43 h 5 h 12 m 186 0 h 12 h 5 m -17 0 a 12 12 0 0 1 12 12 v 0 a 12 12 0 0 1 -12 12 m 0 0 h -186 m 96 0 l 5 -5 m 0 10 l -5 -5 m -96 0 a 12 12 0 0 1 -12 -12 v 0 a 12 12 0 0 1 12 -12"/>
 <g>
 </g>
 <g class="sequence">
 <g class="terminal">
-<rect x="213" y="23" height="22" width="44" rx="10" ry="10"/>
-<text x="235" y="39">
+<rect x="218" y="32" height="22" width="44" rx="10" ry="10"/>
+<text x="240" y="48">
 &#x27;|&#x27;</text>
 </g>
-<a xlink:href="#rule-symbolSeqInner" class="link">
+<a class="link" xlink:href="#rule-symbolSeqInner">
 <g class="nonterminal">
-<rect x="267" y="23" height="22" width="132"/>
-<text x="333" y="39">
+<rect x="272" y="32" height="22" width="132"/>
+<text x="338" y="48">
 symbolSeqInner</text>
 </g>
 </a>
-<path d=" M 257 34 h 10"/>
+<path d=" M 262 43 h 10"/>
 </g>
 </g>
 </g>
-<path d=" M 167 34 h 10"/>
+<path d=" M 167 43 h 10"/>
 </g>
-<path d=" M 445 34 h 5 a 5 5 0 0 1 5 -5 a 5 5 0 0 1 5 5 a 5 5 0 0 1 -5 5 a 5 5 0 0 1 -5 -5"/>
-<path d=" M 25 34 h 10"/>
-<path d=" M 435 34 h 10"/>
+<path d=" M 455 43 h 5 a 5 5 0 0 1 5 -5 a 5 5 0 0 1 5 5 a 5 5 0 0 1 -5 5 a 5 5 0 0 1 -5 -5"/>
+<path d=" M 25 43 h 10"/>
+<path d=" M 445 43 h 10"/>
 </g>
 </g>
 </g>
-<g id="rule-symbolSeqInner" transform="translate(0, 2478)">
+<g id="rule-symbolSeqInner" transform="translate(0, 2671)">
 <text x="10" y="18" style="font:bold 14px monospace;text-anchor:start">symbolSeqInner</text>
 <g transform="translate(0, 24)">
 <g class="sequence">
-<path d=" M 10 21 a 5 5 0 0 1 5 -5 a 5 5 0 0 1 5 5 a 5 5 0 0 1 -5 5 a 5 5 0 0 1 -5 -5 m 10 0 h 5"/>
+<path d=" M 10 26 a 5 5 0 0 1 5 -5 a 5 5 0 0 1 5 5 a 5 5 0 0 1 -5 5 a 5 5 0 0 1 -5 -5 m 10 0 h 5"/>
 <g class="repeat">
-<path d=" M 35 21 h 12 m 68 0 h 12 m -12 0 a 12 12 0 0 1 12 12 v 0 a 12 12 0 0 1 -12 12 m 0 0 h -68 m 37 0 l 5 -5 m 0 10 l -5 -5 m -37 0 a 12 12 0 0 1 -12 -12 v 0 a 12 12 0 0 1 12 -12"/>
+<path d=" M 35 26 h 5 h 12 m 68 0 h 12 h 5 m -17 0 a 12 12 0 0 1 12 12 v 0 a 12 12 0 0 1 -12 12 m 0 0 h -68 m 37 0 l 5 -5 m 0 10 l -5 -5 m -37 0 a 12 12 0 0 1 -12 -12 v 0 a 12 12 0 0 1 12 -12"/>
 <g>
 </g>
-<a xlink:href="#rule-symbol" class="link">
+<a class="link" xlink:href="#rule-symbol">
 <g class="nonterminal">
-<rect x="47" y="10" height="22" width="68"/>
-<text x="81" y="26">
+<rect x="52" y="15" height="22" width="68"/>
+<text x="86" y="31">
 symbol</text>
 </g>
 </a>
 </g>
-<path d=" M 137 21 h 5 a 5 5 0 0 1 5 -5 a 5 5 0 0 1 5 5 a 5 5 0 0 1 -5 5 a 5 5 0 0 1 -5 -5"/>
-<path d=" M 25 21 h 10"/>
-<path d=" M 127 21 h 10"/>
+<path d=" M 147 26 h 5 a 5 5 0 0 1 5 -5 a 5 5 0 0 1 5 5 a 5 5 0 0 1 -5 5 a 5 5 0 0 1 -5 -5"/>
+<path d=" M 25 26 h 10"/>
+<path d=" M 137 26 h 10"/>
 </g>
 </g>
 </g>
-<g id="rule-symbol" transform="translate(0, 2573)">
+<g id="rule-symbol" transform="translate(0, 2776)">
 <text x="10" y="18" style="font:bold 14px monospace;text-anchor:start">symbol</text>
 <g transform="translate(0, 24)">
 <g class="sequence">
-<path d=" M 10 34 a 5 5 0 0 1 5 -5 a 5 5 0 0 1 5 5 a 5 5 0 0 1 -5 5 a 5 5 0 0 1 -5 -5 m 10 0 h 5"/>
+<path d=" M 10 39 a 5 5 0 0 1 5 -5 a 5 5 0 0 1 5 5 a 5 5 0 0 1 -5 5 a 5 5 0 0 1 -5 -5 m 10 0 h 5"/>
 <g class="sequence">
 <g class="optional">
-<path d=" M 35 34 h 24 m -24 0 a 12 12 0 0 0 12 -12 v 0 a 12 12 0 0 1 12 -12 h 100 m -47 0 l -5 -5 m 0 10 l 5 -5 m 47 0 a 12 12 0 0 1 12 12 v 0 a 12 12 0 0 0 12 12 h -24"/>
-<a xlink:href="#rule-fieldLabel" class="link">
+<path d=" M 35 39 h 24 m -24 0 a 12 12 0 0 0 12 -12 v 0 a 12 12 0 0 1 12 -12 h 100 m -47 0 l -5 -5 m 0 10 l 5 -5 m 47 0 a 12 12 0 0 1 12 12 v 0 a 12 12 0 0 0 12 12 h -24"/>
+<a class="link" xlink:href="#rule-fieldLabel">
 <g class="nonterminal">
-<rect x="59" y="23" height="22" width="100"/>
-<text x="109" y="39">
+<rect x="59" y="28" height="22" width="100"/>
+<text x="109" y="44">
 fieldLabel</text>
 </g>
 </a>
 </g>
-<a xlink:href="#rule-_symbolContent" class="link">
+<a class="link" xlink:href="#rule-_symbolContent">
 <g class="nonterminal">
-<rect x="193" y="23" height="22" width="132"/>
-<text x="259" y="39">
+<rect x="193" y="28" height="22" width="132"/>
+<text x="259" y="44">
 _symbolContent</text>
 </g>
 </a>
 <g class="optional">
-<path d=" M 335 34 h 24 m -24 0 a 12 12 0 0 0 12 -12 v 0 a 12 12 0 0 1 12 -12 h 92 m -43 0 l -5 -5 m 0 10 l 5 -5 m 43 0 a 12 12 0 0 1 12 12 v 0 a 12 12 0 0 0 12 12 h -24"/>
-<a xlink:href="#rule-_kleeneOp" class="link">
+<path d=" M 335 39 h 24 m -24 0 a 12 12 0 0 0 12 -12 v 0 a 12 12 0 0 1 12 -12 h 92 m -43 0 l -5 -5 m 0 10 l 5 -5 m 43 0 a 12 12 0 0 1 12 12 v 0 a 12 12 0 0 0 12 12 h -24"/>
+<a class="link" xlink:href="#rule-_kleeneOp">
 <g class="nonterminal">
-<rect x="359" y="23" height="22" width="92"/>
-<text x="405" y="39">
+<rect x="359" y="28" height="22" width="92"/>
+<text x="405" y="44">
 _kleeneOp</text>
 </g>
 </a>
 </g>
-<path d=" M 183 34 h 10"/>
-<path d=" M 325 34 h 10"/>
+<path d=" M 183 39 h 10"/>
+<path d=" M 325 39 h 10"/>
 </g>
-<path d=" M 485 34 h 5 a 5 5 0 0 1 5 -5 a 5 5 0 0 1 5 5 a 5 5 0 0 1 -5 5 a 5 5 0 0 1 -5 -5"/>
-<path d=" M 25 34 h 10"/>
-<path d=" M 475 34 h 10"/>
+<path d=" M 485 39 h 5 a 5 5 0 0 1 5 -5 a 5 5 0 0 1 5 5 a 5 5 0 0 1 -5 5 a 5 5 0 0 1 -5 -5"/>
+<path d=" M 25 39 h 10"/>
+<path d=" M 475 39 h 10"/>
 </g>
 </g>
 </g>
-<g id="rule-_symbolContent" transform="translate(0, 2668)">
+<g id="rule-_symbolContent" transform="translate(0, 2876)">
 <text x="10" y="18" style="font:bold 14px monospace;text-anchor:start">_symbolContent</text>
 <g transform="translate(0, 24)">
 <g class="sequence">
 <path d=" M 10 21 a 5 5 0 0 1 5 -5 a 5 5 0 0 1 5 5 a 5 5 0 0 1 -5 5 a 5 5 0 0 1 -5 -5 m 10 0 h 5"/>
 <g class="choice">
 <path d=" M 35 21 h 24 m 108 0 h 80 m -37 0 l -5 -5 m 0 10 l 5 -5 m 37 0"/>
-<a xlink:href="#rule-nonTerminal" class="link">
+<a class="link" xlink:href="#rule-nonTerminal">
 <g class="nonterminal">
 <rect x="59" y="10" height="22" width="108"/>
 <text x="113" y="26">
@@ -1113,7 +1339,7 @@ nonTerminal</text>
 <path d=" M 47 174 v 33 m 188 0 v -33"/>
 <path d=" M 47 207 v 33 m 188 0 v -33"/>
 <path d=" M 47 42 v 0 a 12 12 0 0 0 12 12 m 92 0 h 72 m -33 0 l -5 -5 m 0 10 l 5 -5 m 33 0 a 12 12 0 0 0 12 -12 v 0"/>
-<a xlink:href="#rule-_terminal" class="link">
+<a class="link" xlink:href="#rule-_terminal">
 <g class="nonterminal">
 <rect x="59" y="43" height="22" width="92"/>
 <text x="105" y="59">
@@ -1121,7 +1347,7 @@ _terminal</text>
 </g>
 </a>
 <path d=" M 47 75 v 0 a 12 12 0 0 0 12 12 m 68 0 h 96 m -45 0 l -5 -5 m 0 10 l 5 -5 m 45 0 a 12 12 0 0 0 12 -12 v 0"/>
-<a xlink:href="#rule-subSeq" class="link">
+<a class="link" xlink:href="#rule-subSeq">
 <g class="nonterminal">
 <rect x="59" y="76" height="22" width="68"/>
 <text x="93" y="92">
@@ -1129,7 +1355,7 @@ subSeq</text>
 </g>
 </a>
 <path d=" M 47 108 v 0 a 12 12 0 0 0 12 12 m 100 0 h 64 m -29 0 l -5 -5 m 0 10 l 5 -5 m 29 0 a 12 12 0 0 0 12 -12 v 0"/>
-<a xlink:href="#rule-aliasGroup" class="link">
+<a class="link" xlink:href="#rule-aliasGroup">
 <g class="nonterminal">
 <rect x="59" y="109" height="22" width="100"/>
 <text x="109" y="125">
@@ -1137,7 +1363,7 @@ aliasGroup</text>
 </g>
 </a>
 <path d=" M 47 141 v 0 a 12 12 0 0 0 12 12 m 92 0 h 72 m -33 0 l -5 -5 m 0 10 l 5 -5 m 33 0 a 12 12 0 0 0 12 -12 v 0"/>
-<a xlink:href="#rule-tokenExpr" class="link">
+<a class="link" xlink:href="#rule-tokenExpr">
 <g class="nonterminal">
 <rect x="59" y="142" height="22" width="92"/>
 <text x="105" y="158">
@@ -1145,7 +1371,7 @@ tokenExpr</text>
 </g>
 </a>
 <path d=" M 47 174 v 0 a 12 12 0 0 0 12 12 m 164 0 h 0 a 12 12 0 0 0 12 -12 v 0"/>
-<a xlink:href="#rule-tokenImmediateExpr" class="link">
+<a class="link" xlink:href="#rule-tokenImmediateExpr">
 <g class="nonterminal">
 <rect x="59" y="175" height="22" width="164"/>
 <text x="141" y="191">
@@ -1153,7 +1379,7 @@ tokenImmediateExpr</text>
 </g>
 </a>
 <path d=" M 47 207 v 0 a 12 12 0 0 0 12 12 m 92 0 h 72 m -33 0 l -5 -5 m 0 10 l 5 -5 m 33 0 a 12 12 0 0 0 12 -12 v 0"/>
-<a xlink:href="#rule-precGroup" class="link">
+<a class="link" xlink:href="#rule-precGroup">
 <g class="nonterminal">
 <rect x="59" y="208" height="22" width="92"/>
 <text x="105" y="224">
@@ -1161,7 +1387,7 @@ precGroup</text>
 </g>
 </a>
 <path d=" M 47 240 v 0 a 12 12 0 0 0 12 12 m 124 0 h 40 a 12 12 0 0 0 12 -12 v 0"/>
-<a xlink:href="#rule-reservedGroup" class="link">
+<a class="link" xlink:href="#rule-reservedGroup">
 <g class="nonterminal">
 <rect x="59" y="241" height="22" width="124"/>
 <text x="121" y="257">
@@ -1175,7 +1401,7 @@ reservedGroup</text>
 </g>
 </g>
 </g>
-<g id="rule-subSeq" transform="translate(0, 2981)">
+<g id="rule-subSeq" transform="translate(0, 3189)">
 <text x="10" y="18" style="font:bold 14px monospace;text-anchor:start">subSeq</text>
 <g transform="translate(0, 24)">
 <g class="sequence">
@@ -1186,7 +1412,7 @@ reservedGroup</text>
 <text x="57" y="26">
 &#x27;(&#x27;</text>
 </g>
-<a xlink:href="#rule-ruleBodyInner" class="link">
+<a class="link" xlink:href="#rule-ruleBodyInner">
 <g class="nonterminal">
 <rect x="89" y="10" height="22" width="124"/>
 <text x="151" y="26">
@@ -1207,7 +1433,7 @@ ruleBodyInner</text>
 </g>
 </g>
 </g>
-<g id="rule-aliasGroup" transform="translate(0, 3063)">
+<g id="rule-aliasGroup" transform="translate(0, 3271)">
 <text x="10" y="18" style="font:bold 14px monospace;text-anchor:start">aliasGroup</text>
 <g transform="translate(0, 24)">
 <g class="sequence">
@@ -1218,7 +1444,7 @@ ruleBodyInner</text>
 <text x="57" y="26">
 &#x27;(&#x27;</text>
 </g>
-<a xlink:href="#rule-ruleBody" class="link">
+<a class="link" xlink:href="#rule-ruleBody">
 <g class="nonterminal">
 <rect x="89" y="10" height="22" width="84"/>
 <text x="131" y="26">
@@ -1230,7 +1456,7 @@ ruleBody</text>
 <text x="209" y="26">
 &#x27;=&gt;&#x27;</text>
 </g>
-<a xlink:href="#rule-aliasName" class="link">
+<a class="link" xlink:href="#rule-aliasName">
 <g class="nonterminal">
 <rect x="245" y="10" height="22" width="92"/>
 <text x="291" y="26">
@@ -1253,14 +1479,14 @@ aliasName</text>
 </g>
 </g>
 </g>
-<g id="rule-aliasName" transform="translate(0, 3145)">
+<g id="rule-aliasName" transform="translate(0, 3353)">
 <text x="10" y="18" style="font:bold 14px monospace;text-anchor:start">aliasName</text>
 <g transform="translate(0, 24)">
 <g class="sequence">
 <path d=" M 10 21 a 5 5 0 0 1 5 -5 a 5 5 0 0 1 5 5 a 5 5 0 0 1 -5 5 a 5 5 0 0 1 -5 -5 m 10 0 h 5"/>
 <g class="choice">
 <path d=" M 35 21 h 24 m 108 0 h 24"/>
-<a xlink:href="#rule-nonTerminal" class="link">
+<a class="link" xlink:href="#rule-nonTerminal">
 <g class="nonterminal">
 <rect x="59" y="10" height="22" width="108"/>
 <text x="113" y="26">
@@ -1269,7 +1495,7 @@ nonTerminal</text>
 </a>
 <path d=" M 35 21 a 12 12 0 0 1 12 12 v 9 m 132 0 v -9 a 12 12 0 0 1 12 -12"/>
 <path d=" M 47 42 v 0 a 12 12 0 0 0 12 12 m 76 0 h 32 a 12 12 0 0 0 12 -12 v 0"/>
-<a xlink:href="#rule-literal" class="link">
+<a class="link" xlink:href="#rule-literal">
 <g class="nonterminal">
 <rect x="59" y="43" height="22" width="76"/>
 <text x="97" y="59">
@@ -1283,7 +1509,7 @@ literal</text>
 </g>
 </g>
 </g>
-<g id="rule-tokenExpr" transform="translate(0, 3260)">
+<g id="rule-tokenExpr" transform="translate(0, 3468)">
 <text x="10" y="18" style="font:bold 14px monospace;text-anchor:start">tokenExpr</text>
 <g transform="translate(0, 24)">
 <g class="sequence">
@@ -1294,7 +1520,7 @@ literal</text>
 <text x="61" y="26">
 &#x27;&lt;&lt;&#x27;</text>
 </g>
-<a xlink:href="#rule-ruleBody" class="link">
+<a class="link" xlink:href="#rule-ruleBody">
 <g class="nonterminal">
 <rect x="97" y="10" height="22" width="84"/>
 <text x="139" y="26">
@@ -1315,7 +1541,7 @@ ruleBody</text>
 </g>
 </g>
 </g>
-<g id="rule-tokenImmediateExpr" transform="translate(0, 3342)">
+<g id="rule-tokenImmediateExpr" transform="translate(0, 3550)">
 <text x="10" y="18" style="font:bold 14px monospace;text-anchor:start">tokenImmediateExpr</text>
 <g transform="translate(0, 24)">
 <g class="sequence">
@@ -1326,7 +1552,7 @@ ruleBody</text>
 <text x="65" y="26">
 &#x27;&lt;&lt;!&#x27;</text>
 </g>
-<a xlink:href="#rule-ruleBody" class="link">
+<a class="link" xlink:href="#rule-ruleBody">
 <g class="nonterminal">
 <rect x="105" y="10" height="22" width="84"/>
 <text x="147" y="26">
@@ -1347,7 +1573,7 @@ ruleBody</text>
 </g>
 </g>
 </g>
-<g id="rule-precGroup" transform="translate(0, 3424)">
+<g id="rule-precGroup" transform="translate(0, 3632)">
 <text x="10" y="18" style="font:bold 14px monospace;text-anchor:start">precGroup</text>
 <g transform="translate(0, 24)">
 <g class="sequence">
@@ -1358,14 +1584,14 @@ ruleBody</text>
 <text x="57" y="26">
 &#x27;(&#x27;</text>
 </g>
-<a xlink:href="#rule-ruleBodyInner" class="link">
+<a class="link" xlink:href="#rule-ruleBodyInner">
 <g class="nonterminal">
 <rect x="89" y="10" height="22" width="124"/>
 <text x="151" y="26">
 ruleBodyInner</text>
 </g>
 </a>
-<a xlink:href="#rule-precAnnotation" class="link">
+<a class="link" xlink:href="#rule-precAnnotation">
 <g class="nonterminal">
 <rect x="223" y="10" height="22" width="132"/>
 <text x="289" y="26">
@@ -1387,7 +1613,7 @@ precAnnotation</text>
 </g>
 </g>
 </g>
-<g id="rule-reservedGroup" transform="translate(0, 3506)">
+<g id="rule-reservedGroup" transform="translate(0, 3714)">
 <text x="10" y="18" style="font:bold 14px monospace;text-anchor:start">reservedGroup</text>
 <g transform="translate(0, 24)">
 <g class="sequence">
@@ -1398,7 +1624,7 @@ precAnnotation</text>
 <text x="57" y="26">
 &#x27;(&#x27;</text>
 </g>
-<a xlink:href="#rule-ruleBodyInner" class="link">
+<a class="link" xlink:href="#rule-ruleBodyInner">
 <g class="nonterminal">
 <rect x="89" y="10" height="22" width="124"/>
 <text x="151" y="26">
@@ -1410,7 +1636,7 @@ ruleBodyInner</text>
 <text x="277" y="26">
 &#x27;%reserved&#x27;</text>
 </g>
-<a xlink:href="#rule-nonTerminal" class="link">
+<a class="link" xlink:href="#rule-nonTerminal">
 <g class="nonterminal">
 <rect x="341" y="10" height="22" width="108"/>
 <text x="395" y="26">
@@ -1433,7 +1659,7 @@ nonTerminal</text>
 </g>
 </g>
 </g>
-<g id="rule-fieldLabel" transform="translate(0, 3588)">
+<g id="rule-fieldLabel" transform="translate(0, 3796)">
 <text x="10" y="18" style="font:bold 14px monospace;text-anchor:start">fieldLabel</text>
 <g transform="translate(0, 24)">
 <g class="sequence">
@@ -1449,14 +1675,14 @@ nonTerminal</text>
 </g>
 </g>
 </g>
-<g id="rule-_kleeneOp" transform="translate(0, 3670)">
+<g id="rule-_kleeneOp" transform="translate(0, 3878)">
 <text x="10" y="18" style="font:bold 14px monospace;text-anchor:start">_kleeneOp</text>
 <g transform="translate(0, 24)">
 <g class="sequence">
 <path d=" M 10 21 a 5 5 0 0 1 5 -5 a 5 5 0 0 1 5 5 a 5 5 0 0 1 -5 5 a 5 5 0 0 1 -5 -5 m 10 0 h 5"/>
 <g class="choice">
 <path d=" M 35 21 h 24 m 52 0 h 88 m -41 0 l -5 -5 m 0 10 l 5 -5 m 41 0"/>
-<a xlink:href="#rule-plus" class="link">
+<a class="link" xlink:href="#rule-plus">
 <g class="nonterminal">
 <rect x="59" y="10" height="22" width="52"/>
 <text x="85" y="26">
@@ -1466,7 +1692,7 @@ plus</text>
 <path d=" M 35 21 a 12 12 0 0 1 12 12 v 9 m 140 0 v -9 a 12 12 0 0 1 12 -12"/>
 <path d=" M 47 42 v 33 m 140 0 v -33"/>
 <path d=" M 47 42 v 0 a 12 12 0 0 0 12 12 m 84 0 h 32 a 12 12 0 0 0 12 -12 v 0"/>
-<a xlink:href="#rule-asterisk" class="link">
+<a class="link" xlink:href="#rule-asterisk">
 <g class="nonterminal">
 <rect x="59" y="43" height="22" width="84"/>
 <text x="101" y="59">
@@ -1474,7 +1700,7 @@ asterisk</text>
 </g>
 </a>
 <path d=" M 47 75 v 0 a 12 12 0 0 0 12 12 m 116 0 h 0 a 12 12 0 0 0 12 -12 v 0"/>
-<a xlink:href="#rule-questionMark" class="link">
+<a class="link" xlink:href="#rule-questionMark">
 <g class="nonterminal">
 <rect x="59" y="76" height="22" width="116"/>
 <text x="117" y="92">
@@ -1488,7 +1714,7 @@ questionMark</text>
 </g>
 </g>
 </g>
-<g id="rule-plus" transform="translate(0, 3818)">
+<g id="rule-plus" transform="translate(0, 4026)">
 <text x="10" y="18" style="font:bold 14px monospace;text-anchor:start">plus</text>
 <g transform="translate(0, 24)">
 <g class="sequence">
@@ -1504,7 +1730,7 @@ questionMark</text>
 </g>
 </g>
 </g>
-<g id="rule-asterisk" transform="translate(0, 3900)">
+<g id="rule-asterisk" transform="translate(0, 4108)">
 <text x="10" y="18" style="font:bold 14px monospace;text-anchor:start">asterisk</text>
 <g transform="translate(0, 24)">
 <g class="sequence">
@@ -1520,7 +1746,7 @@ questionMark</text>
 </g>
 </g>
 </g>
-<g id="rule-questionMark" transform="translate(0, 3982)">
+<g id="rule-questionMark" transform="translate(0, 4190)">
 <text x="10" y="18" style="font:bold 14px monospace;text-anchor:start">questionMark</text>
 <g transform="translate(0, 24)">
 <g class="sequence">
@@ -1536,56 +1762,56 @@ questionMark</text>
 </g>
 </g>
 </g>
-<g id="rule-precAnnotation" transform="translate(0, 4064)">
+<g id="rule-precAnnotation" transform="translate(0, 4272)">
 <text x="10" y="18" style="font:bold 14px monospace;text-anchor:start">precAnnotation</text>
 <g transform="translate(0, 24)">
 <g class="sequence">
-<path d=" M 10 34 a 5 5 0 0 1 5 -5 a 5 5 0 0 1 5 5 a 5 5 0 0 1 -5 5 a 5 5 0 0 1 -5 -5 m 10 0 h 5"/>
+<path d=" M 10 39 a 5 5 0 0 1 5 -5 a 5 5 0 0 1 5 5 a 5 5 0 0 1 -5 5 a 5 5 0 0 1 -5 -5 m 10 0 h 5"/>
 <g class="sequence">
 <g class="terminal">
-<rect x="35" y="23" height="22" width="44" rx="10" ry="10"/>
-<text x="57" y="39">
+<rect x="35" y="28" height="22" width="44" rx="10" ry="10"/>
+<text x="57" y="44">
 &#x27;%&#x27;</text>
 </g>
-<a xlink:href="#rule-precKind" class="link">
+<a class="link" xlink:href="#rule-precKind">
 <g class="nonterminal">
-<rect x="89" y="23" height="22" width="84"/>
-<text x="131" y="39">
+<rect x="89" y="28" height="22" width="84"/>
+<text x="131" y="44">
 precKind</text>
 </g>
 </a>
 <g class="optional">
-<path d=" M 183 34 h 24 m -24 0 a 12 12 0 0 0 12 -12 v 0 a 12 12 0 0 1 12 -12 h 124 m -59 0 l -5 -5 m 0 10 l 5 -5 m 59 0 a 12 12 0 0 1 12 12 v 0 a 12 12 0 0 0 12 12 h -24"/>
+<path d=" M 183 39 h 24 m -24 0 a 12 12 0 0 0 12 -12 v 0 a 12 12 0 0 1 12 -12 h 124 m -59 0 l -5 -5 m 0 10 l 5 -5 m 59 0 a 12 12 0 0 1 12 12 v 0 a 12 12 0 0 0 12 12 h -24"/>
 <g class="choice">
-<path d=" M 207 34 h 24 m 76 0 h 24"/>
-<a xlink:href="#rule-integer" class="link">
+<path d=" M 207 39 h 24 m 76 0 h 24"/>
+<a class="link" xlink:href="#rule-integer">
 <g class="nonterminal">
-<rect x="231" y="23" height="22" width="76"/>
-<text x="269" y="39">
+<rect x="231" y="28" height="22" width="76"/>
+<text x="269" y="44">
 integer</text>
 </g>
 </a>
-<path d=" M 207 34 a 12 12 0 0 1 12 12 v 9 m 100 0 v -9 a 12 12 0 0 1 12 -12"/>
-<path d=" M 219 55 v 0 a 12 12 0 0 0 12 12 m 76 0 h 0 a 12 12 0 0 0 12 -12 v 0"/>
-<a xlink:href="#rule-literal" class="link">
+<path d=" M 207 39 a 12 12 0 0 1 12 12 v 9 m 100 0 v -9 a 12 12 0 0 1 12 -12"/>
+<path d=" M 219 60 v 0 a 12 12 0 0 0 12 12 m 76 0 h 0 a 12 12 0 0 0 12 -12 v 0"/>
+<a class="link" xlink:href="#rule-literal">
 <g class="nonterminal">
-<rect x="231" y="56" height="22" width="76"/>
-<text x="269" y="72">
+<rect x="231" y="61" height="22" width="76"/>
+<text x="269" y="77">
 literal</text>
 </g>
 </a>
 </g>
 </g>
-<path d=" M 79 34 h 10"/>
-<path d=" M 173 34 h 10"/>
+<path d=" M 79 39 h 10"/>
+<path d=" M 173 39 h 10"/>
 </g>
-<path d=" M 365 34 h 5 a 5 5 0 0 1 5 -5 a 5 5 0 0 1 5 5 a 5 5 0 0 1 -5 5 a 5 5 0 0 1 -5 -5"/>
-<path d=" M 25 34 h 10"/>
-<path d=" M 355 34 h 10"/>
+<path d=" M 365 39 h 5 a 5 5 0 0 1 5 -5 a 5 5 0 0 1 5 5 a 5 5 0 0 1 -5 5 a 5 5 0 0 1 -5 -5"/>
+<path d=" M 25 39 h 10"/>
+<path d=" M 355 39 h 10"/>
 </g>
 </g>
 </g>
-<g id="rule-precKind" transform="translate(0, 4192)">
+<g id="rule-precKind" transform="translate(0, 4405)">
 <text x="10" y="18" style="font:bold 14px monospace;text-anchor:start">precKind</text>
 <g transform="translate(0, 24)">
 <g class="sequence">
@@ -1625,7 +1851,7 @@ literal</text>
 </g>
 </g>
 </g>
-<g id="rule-integer" transform="translate(0, 4373)">
+<g id="rule-integer" transform="translate(0, 4586)">
 <text x="10" y="18" style="font:bold 14px monospace;text-anchor:start">integer</text>
 <g transform="translate(0, 24)">
 <g class="sequence">
@@ -1641,14 +1867,14 @@ literal</text>
 </g>
 </g>
 </g>
-<g id="rule-_terminal" transform="translate(0, 4455)">
+<g id="rule-_terminal" transform="translate(0, 4668)">
 <text x="10" y="18" style="font:bold 14px monospace;text-anchor:start">_terminal</text>
 <g transform="translate(0, 24)">
 <g class="sequence">
 <path d=" M 10 21 a 5 5 0 0 1 5 -5 a 5 5 0 0 1 5 5 a 5 5 0 0 1 -5 5 a 5 5 0 0 1 -5 -5 m 10 0 h 5"/>
 <g class="choice">
 <path d=" M 35 21 h 24 m 76 0 h 24"/>
-<a xlink:href="#rule-pattern" class="link">
+<a class="link" xlink:href="#rule-pattern">
 <g class="nonterminal">
 <rect x="59" y="10" height="22" width="76"/>
 <text x="97" y="26">
@@ -1657,7 +1883,7 @@ pattern</text>
 </a>
 <path d=" M 35 21 a 12 12 0 0 1 12 12 v 9 m 100 0 v -9 a 12 12 0 0 1 12 -12"/>
 <path d=" M 47 42 v 0 a 12 12 0 0 0 12 12 m 76 0 h 0 a 12 12 0 0 0 12 -12 v 0"/>
-<a xlink:href="#rule-literal" class="link">
+<a class="link" xlink:href="#rule-literal">
 <g class="nonterminal">
 <rect x="59" y="43" height="22" width="76"/>
 <text x="97" y="59">
@@ -1671,7 +1897,7 @@ literal</text>
 </g>
 </g>
 </g>
-<g id="rule-pattern" transform="translate(0, 4570)">
+<g id="rule-pattern" transform="translate(0, 4783)">
 <text x="10" y="18" style="font:bold 14px monospace;text-anchor:start">pattern</text>
 <g transform="translate(0, 24)">
 <g class="sequence">
@@ -1687,7 +1913,7 @@ literal</text>
 </g>
 </g>
 </g>
-<g id="rule-literal" transform="translate(0, 4652)">
+<g id="rule-literal" transform="translate(0, 4865)">
 <text x="10" y="18" style="font:bold 14px monospace;text-anchor:start">literal</text>
 <g transform="translate(0, 24)">
 <g class="sequence">
@@ -1713,7 +1939,7 @@ literal</text>
 </g>
 </g>
 </g>
-<g id="rule-nonTerminal" transform="translate(0, 4767)">
+<g id="rule-nonTerminal" transform="translate(0, 4980)">
 <text x="10" y="18" style="font:bold 14px monospace;text-anchor:start">nonTerminal</text>
 <g transform="translate(0, 24)">
 <g class="sequence">
@@ -1729,7 +1955,7 @@ literal</text>
 </g>
 </g>
 </g>
-<g id="rule-comment" transform="translate(0, 4849)">
+<g id="rule-comment" transform="translate(0, 5062)">
 <text x="10" y="18" style="font:bold 14px monospace;text-anchor:start">comment</text>
 <g transform="translate(0, 24)">
 <g class="sequence">

@@ -1,51 +1,278 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" class="railroad" viewBox="0 0 342 331">
-<style>svg.railroad {
-background-color: hsl(30, 20%, 95%);
-background-size: 15px 15px;
-background-image: linear-gradient(to right, rgba(30, 30, 30, .05) 1px, transparent 1px),
-		  linear-gradient(to bottom, rgba(30, 30, 30, .05) 1px, transparent 1px);
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" class="railroad railroad-themed railroad-theme-light" viewBox="0 0 352 359">
+<style>/*
+The Rust, Coal, Navy, and Ayu palettes are derived from mdBook (MPL-2.0).
+https://github.com/rust-lang/mdBook/blob/b90df240a318da0c59ec3efe6b75a58f63c6c459/crates/mdbook-html/front-end/css/variables.css
+
+Keep the common and theme-specific selectors at equal specificity so callers
+can override them with their own stylesheets.
+*/
+/* Grid backgrounds for browser rendering. */
+.railroad-theme-light {
+  background-color: hsl(30, 20%, 95%);
+  background-image: linear-gradient(to right, rgba(30, 30, 30, .05) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(30, 30, 30, .05) 1px, transparent 1px);
 }
 
-svg.railroad rect.railroad_canvas {
-stroke-width: 0px;
-fill: none;
+.railroad-theme-dark {
+  background-color: hsl(230, 10%, 20%);
+  background-image: linear-gradient(to right, rgba(150, 150, 150, .05) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(150, 150, 150, .05) 1px, transparent 1px);
 }
 
-svg.railroad path {
-stroke-width: 3px;
-stroke: black;
-fill: none;
+.railroad-theme-rust {
+  background-color: hsl(60, 9%, 87%);
+  background-image: linear-gradient(to right, rgba(38, 38, 37, .05) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(38, 38, 37, .05) 1px, transparent 1px);
 }
 
-svg.railroad .debug {
-stroke-width: 1px;
-stroke: red;
+.railroad-theme-coal {
+  background-color: hsl(200, 7%, 8%);
+  background-image: linear-gradient(to right, rgba(152, 163, 173, .05) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(152, 163, 173, .05) 1px, transparent 1px);
 }
 
-svg.railroad text {
-font: 14px monospace;
-text-anchor: middle;
+.railroad-theme-navy {
+  background-color: hsl(226, 23%, 11%);
+  background-image: linear-gradient(to right, rgba(188, 189, 208, .05) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(188, 189, 208, .05) 1px, transparent 1px);
 }
 
-svg.railroad .nonterminal text {
-font-weight: bold;
+.railroad-theme-ayu {
+  background-color: hsl(210, 25%, 8%);
+  background-image: linear-gradient(to right, rgba(197, 197, 197, .05) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(197, 197, 197, .05) 1px, transparent 1px);
 }
 
-svg.railroad text.comment {
-font: italic 12px monospace;
+.railroad-theme-light,
+.railroad-theme-dark,
+.railroad-theme-rust,
+.railroad-theme-coal,
+.railroad-theme-navy,
+.railroad-theme-ayu {
+  background-size: 15px 15px;
 }
 
-svg.railroad rect {
-stroke-width: 3px;
-stroke: black;
-fill:hsl(-290, 70%, 90%);
+/* The render-safe themes paint the SVG canvas instead of the CSS background. */
+.railroad-themed rect.railroad_canvas {
+  stroke-width: 0px;
+  fill: none;
 }
 
-svg.railroad g.labeledbox > rect {
-stroke-width: 1px;
-stroke: grey;
-stroke-dasharray: 5px;
-fill:rgba(90, 90, 150, .1);
+.railroad-theme-light-safe rect.railroad_canvas {
+  fill: hsl(30, 20%, 95%);
+}
+
+.railroad-theme-dark-safe rect.railroad_canvas {
+  fill: hsl(230, 10%, 20%);
+}
+
+.railroad-themed path {
+  stroke-width: 3px;
+  stroke: black;
+  fill: none;
+}
+
+.railroad-theme-dark path,
+.railroad-theme-dark-safe path {
+  stroke: hsl(200, 10%, 60%);
+}
+
+.railroad-theme-rust path {
+  stroke: #262625;
+}
+
+.railroad-theme-coal path {
+  stroke: #98a3ad;
+}
+
+.railroad-theme-navy path {
+  stroke: #bcbdd0;
+}
+
+.railroad-theme-ayu path {
+  stroke: #c5c5c5;
+}
+
+.railroad-themed .continuation circle,
+.railroad-themed .continuation-start circle,
+.railroad-themed .continuation-end circle {
+  fill: black;
+  stroke: none;
+}
+
+.railroad-theme-dark .continuation circle,
+.railroad-theme-dark .continuation-start circle,
+.railroad-theme-dark .continuation-end circle,
+.railroad-theme-dark-safe .continuation circle,
+.railroad-theme-dark-safe .continuation-start circle,
+.railroad-theme-dark-safe .continuation-end circle {
+  fill: hsl(200, 10%, 60%);
+}
+
+.railroad-theme-rust .continuation circle,
+.railroad-theme-rust .continuation-start circle,
+.railroad-theme-rust .continuation-end circle {
+  fill: #262625;
+}
+
+.railroad-theme-coal .continuation circle,
+.railroad-theme-coal .continuation-start circle,
+.railroad-theme-coal .continuation-end circle {
+  fill: #98a3ad;
+}
+
+.railroad-theme-navy .continuation circle,
+.railroad-theme-navy .continuation-start circle,
+.railroad-theme-navy .continuation-end circle {
+  fill: #bcbdd0;
+}
+
+.railroad-theme-ayu .continuation circle,
+.railroad-theme-ayu .continuation-start circle,
+.railroad-theme-ayu .continuation-end circle {
+  fill: #c5c5c5;
+}
+
+.railroad-themed .debug {
+  stroke-width: 1px;
+  stroke: red;
+}
+
+.railroad-themed text {
+  font: 14px monospace;
+  text-anchor: middle;
+}
+
+.railroad-theme-dark text,
+.railroad-theme-dark-safe text {
+  fill: hsl(230, 30%, 80%);
+}
+
+.railroad-theme-rust text {
+  fill: #262625;
+}
+
+.railroad-theme-coal text {
+  fill: #98a3ad;
+}
+
+.railroad-theme-navy text {
+  fill: #bcbdd0;
+}
+
+.railroad-theme-ayu text {
+  fill: #c5c5c5;
+}
+
+.railroad-themed .nonterminal text {
+  font-weight: bold;
+}
+
+.railroad-themed text.comment {
+  font: italic 12px monospace;
+}
+
+.railroad-themed rect,
+.railroad-themed .annotation > path.annotation-marker {
+  stroke-width: 3px;
+  stroke: black;
+  fill: hsl(-290, 70%, 90%);
+}
+
+.railroad-theme-dark rect,
+.railroad-theme-dark .annotation > path.annotation-marker,
+.railroad-theme-dark-safe rect,
+.railroad-theme-dark-safe .annotation > path.annotation-marker {
+  stroke: hsl(200, 10%, 50%);
+  fill: hsl(230, 20%, 20%);
+}
+
+.railroad-theme-rust rect,
+.railroad-theme-rust .annotation > path.annotation-marker {
+  stroke: #b38f6b;
+  fill: #b3a497;
+}
+
+.railroad-theme-coal rect,
+.railroad-theme-coal .annotation > path.annotation-marker {
+  stroke: #43484d;
+  fill: #1f2124;
+}
+
+.railroad-theme-navy rect,
+.railroad-theme-navy .annotation > path.annotation-marker {
+  stroke: #737480;
+  fill: #282e40;
+}
+
+.railroad-theme-ayu rect,
+.railroad-theme-ayu .annotation > path.annotation-marker {
+  stroke: #5c6773;
+  fill: #191f26;
+}
+
+.railroad-themed g.labeledbox > rect,
+.railroad-themed .annotation > path.annotation-connector {
+  stroke-width: 1px;
+  stroke: grey;
+  stroke-dasharray: 5px;
+  fill: rgb(90, 90, 150);
+  fill-opacity: .1;
+}
+
+.railroad-theme-rust g.labeledbox > rect,
+.railroad-theme-rust .annotation > path.annotation-connector {
+  stroke: #b38f6b;
+  fill: rgb(230, 159, 103);
+}
+
+.railroad-theme-coal g.labeledbox > rect,
+.railroad-theme-coal .annotation > path.annotation-connector {
+  stroke: #43484d;
+  fill: rgb(52, 115, 173);
+}
+
+.railroad-theme-navy g.labeledbox > rect,
+.railroad-theme-navy .annotation > path.annotation-connector {
+  stroke: #737480;
+  fill: rgb(43, 121, 162);
+}
+
+.railroad-theme-ayu g.labeledbox > rect,
+.railroad-theme-ayu .annotation > path.annotation-connector {
+  stroke: #5c6773;
+  fill: rgb(255, 180, 84);
+}
+
+.railroad-themed .annotation > path.annotation-connector {
+  fill: none;
+}
+
+/* Annotation markers use wavy arrows distinct from rail traversal arrows. */
+.railroad-themed .annotation > path.annotation-direction {
+  stroke-width: 2px;
+  stroke: black;
+}
+
+.railroad-theme-dark .annotation > path.annotation-direction,
+.railroad-theme-dark-safe .annotation > path.annotation-direction {
+  stroke: hsl(230, 30%, 80%);
+}
+
+.railroad-theme-rust .annotation > path.annotation-direction {
+  stroke: #262625;
+}
+
+.railroad-theme-coal .annotation > path.annotation-direction {
+  stroke: #98a3ad;
+}
+
+.railroad-theme-navy .annotation > path.annotation-direction {
+  stroke: #bcbdd0;
+}
+
+.railroad-theme-ayu .annotation > path.annotation-direction {
+  stroke: #c5c5c5;
 }
 </style>
 <rect width="100%" height="100%" class="railroad_canvas"/>
@@ -53,91 +280,91 @@ fill:rgba(90, 90, 150, .1);
 <text x="10" y="18" style="font:bold 14px monospace;text-anchor:start">expr</text>
 <g transform="translate(0, 24)">
 <g class="sequence">
-<path d=" M 10 34 a 5 5 0 0 1 5 -5 a 5 5 0 0 1 5 5 a 5 5 0 0 1 -5 5 a 5 5 0 0 1 -5 -5 m 10 0 h 5"/>
+<path d=" M 10 43 a 5 5 0 0 1 5 -5 a 5 5 0 0 1 5 5 a 5 5 0 0 1 -5 5 a 5 5 0 0 1 -5 -5 m 10 0 h 5"/>
 <g class="sequence">
-<a xlink:href="#rule-term" class="link">
+<a class="link" xlink:href="#rule-term">
 <g class="nonterminal">
-<rect x="35" y="23" height="22" width="52"/>
-<text x="61" y="39">
+<rect x="35" y="32" height="22" width="52"/>
+<text x="61" y="48">
 term</text>
 </g>
 </a>
 <g class="optional">
-<path d=" M 97 34 h 24 m -24 0 a 12 12 0 0 0 12 -12 v 0 a 12 12 0 0 1 12 -12 h 130 m -62 0 l -5 -5 m 0 10 l 5 -5 m 62 0 a 12 12 0 0 1 12 12 v 0 a 12 12 0 0 0 12 12 h -24"/>
+<path d=" M 97 43 h 24 m -24 0 a 12 12 0 0 0 12 -12 v -4 a 12 12 0 0 1 12 -12 h 140 m -67 0 l -5 -5 m 0 10 l 5 -5 m 67 0 a 12 12 0 0 1 12 12 v 4 a 12 12 0 0 0 12 12 h -24"/>
 <g class="repeat">
-<path d=" M 121 34 h 12 m 106 0 h 12 m -12 0 a 12 12 0 0 1 12 12 v 0 a 12 12 0 0 1 -12 12 m 0 0 h -106 m 56 0 l 5 -5 m 0 10 l -5 -5 m -56 0 a 12 12 0 0 1 -12 -12 v 0 a 12 12 0 0 1 12 -12"/>
+<path d=" M 121 43 h 5 h 12 m 106 0 h 12 h 5 m -17 0 a 12 12 0 0 1 12 12 v 0 a 12 12 0 0 1 -12 12 m 0 0 h -106 m 56 0 l 5 -5 m 0 10 l -5 -5 m -56 0 a 12 12 0 0 1 -12 -12 v 0 a 12 12 0 0 1 12 -12"/>
 <g>
 </g>
 <g class="sequence">
 <g class="terminal">
-<rect x="133" y="23" height="22" width="44" rx="10" ry="10"/>
-<text x="155" y="39">
+<rect x="138" y="32" height="22" width="44" rx="10" ry="10"/>
+<text x="160" y="48">
 &#x27;+&#x27;</text>
 </g>
-<a xlink:href="#rule-term" class="link">
+<a class="link" xlink:href="#rule-term">
 <g class="nonterminal">
-<rect x="187" y="23" height="22" width="52"/>
-<text x="213" y="39">
+<rect x="192" y="32" height="22" width="52"/>
+<text x="218" y="48">
 term</text>
 </g>
 </a>
-<path d=" M 177 34 h 10"/>
+<path d=" M 182 43 h 10"/>
 </g>
 </g>
 </g>
-<path d=" M 87 34 h 10"/>
+<path d=" M 87 43 h 10"/>
 </g>
-<path d=" M 285 34 h 5 a 5 5 0 0 1 5 -5 a 5 5 0 0 1 5 5 a 5 5 0 0 1 -5 5 a 5 5 0 0 1 -5 -5"/>
-<path d=" M 25 34 h 10"/>
-<path d=" M 275 34 h 10"/>
+<path d=" M 295 43 h 5 a 5 5 0 0 1 5 -5 a 5 5 0 0 1 5 5 a 5 5 0 0 1 -5 5 a 5 5 0 0 1 -5 -5"/>
+<path d=" M 25 43 h 10"/>
+<path d=" M 285 43 h 10"/>
 </g>
 </g>
 </g>
-<g id="rule-term" transform="translate(0, 108)">
+<g id="rule-term" transform="translate(0, 122)">
 <text x="10" y="18" style="font:bold 14px monospace;text-anchor:start">term</text>
 <g transform="translate(0, 24)">
 <g class="sequence">
-<path d=" M 10 34 a 5 5 0 0 1 5 -5 a 5 5 0 0 1 5 5 a 5 5 0 0 1 -5 5 a 5 5 0 0 1 -5 -5 m 10 0 h 5"/>
+<path d=" M 10 43 a 5 5 0 0 1 5 -5 a 5 5 0 0 1 5 5 a 5 5 0 0 1 -5 5 a 5 5 0 0 1 -5 -5 m 10 0 h 5"/>
 <g class="sequence">
-<a xlink:href="#rule-factor" class="link">
+<a class="link" xlink:href="#rule-factor">
 <g class="nonterminal">
-<rect x="35" y="23" height="22" width="68"/>
-<text x="69" y="39">
+<rect x="35" y="32" height="22" width="68"/>
+<text x="69" y="48">
 factor</text>
 </g>
 </a>
 <g class="optional">
-<path d=" M 113 34 h 24 m -24 0 a 12 12 0 0 0 12 -12 v 0 a 12 12 0 0 1 12 -12 h 146 m -70 0 l -5 -5 m 0 10 l 5 -5 m 70 0 a 12 12 0 0 1 12 12 v 0 a 12 12 0 0 0 12 12 h -24"/>
+<path d=" M 113 43 h 24 m -24 0 a 12 12 0 0 0 12 -12 v -4 a 12 12 0 0 1 12 -12 h 156 m -75 0 l -5 -5 m 0 10 l 5 -5 m 75 0 a 12 12 0 0 1 12 12 v 4 a 12 12 0 0 0 12 12 h -24"/>
 <g class="repeat">
-<path d=" M 137 34 h 12 m 122 0 h 12 m -12 0 a 12 12 0 0 1 12 12 v 0 a 12 12 0 0 1 -12 12 m 0 0 h -122 m 64 0 l 5 -5 m 0 10 l -5 -5 m -64 0 a 12 12 0 0 1 -12 -12 v 0 a 12 12 0 0 1 12 -12"/>
+<path d=" M 137 43 h 5 h 12 m 122 0 h 12 h 5 m -17 0 a 12 12 0 0 1 12 12 v 0 a 12 12 0 0 1 -12 12 m 0 0 h -122 m 64 0 l 5 -5 m 0 10 l -5 -5 m -64 0 a 12 12 0 0 1 -12 -12 v 0 a 12 12 0 0 1 12 -12"/>
 <g>
 </g>
 <g class="sequence">
 <g class="terminal">
-<rect x="149" y="23" height="22" width="44" rx="10" ry="10"/>
-<text x="171" y="39">
+<rect x="154" y="32" height="22" width="44" rx="10" ry="10"/>
+<text x="176" y="48">
 &#x27;*&#x27;</text>
 </g>
-<a xlink:href="#rule-factor" class="link">
+<a class="link" xlink:href="#rule-factor">
 <g class="nonterminal">
-<rect x="203" y="23" height="22" width="68"/>
-<text x="237" y="39">
+<rect x="208" y="32" height="22" width="68"/>
+<text x="242" y="48">
 factor</text>
 </g>
 </a>
-<path d=" M 193 34 h 10"/>
+<path d=" M 198 43 h 10"/>
 </g>
 </g>
 </g>
-<path d=" M 103 34 h 10"/>
+<path d=" M 103 43 h 10"/>
 </g>
-<path d=" M 317 34 h 5 a 5 5 0 0 1 5 -5 a 5 5 0 0 1 5 5 a 5 5 0 0 1 -5 5 a 5 5 0 0 1 -5 -5"/>
-<path d=" M 25 34 h 10"/>
-<path d=" M 307 34 h 10"/>
+<path d=" M 327 43 h 5 a 5 5 0 0 1 5 -5 a 5 5 0 0 1 5 5 a 5 5 0 0 1 -5 5 a 5 5 0 0 1 -5 -5"/>
+<path d=" M 25 43 h 10"/>
+<path d=" M 317 43 h 10"/>
 </g>
 </g>
 </g>
-<g id="rule-factor" transform="translate(0, 216)">
+<g id="rule-factor" transform="translate(0, 244)">
 <text x="10" y="18" style="font:bold 14px monospace;text-anchor:start">factor</text>
 <g transform="translate(0, 24)">
 <g class="sequence">
@@ -157,7 +384,7 @@ factor</text>
 <text x="81" y="59">
 &#x27;(&#x27;</text>
 </g>
-<a xlink:href="#rule-expr" class="link">
+<a class="link" xlink:href="#rule-expr">
 <g class="nonterminal">
 <rect x="113" y="43" height="22" width="52"/>
 <text x="139" y="59">
