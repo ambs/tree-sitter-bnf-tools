@@ -7,11 +7,15 @@ BNF_TOOL    := $(CARGO) run --quiet -p ts-bnf-tool --
 GRAMMAR_BNF := grammar/bnf.bnf
 RAILROAD    := grammar/railroad.svg
 GRAPH_PDF   := grammar/graph.pdf
+# The diagram shown in README.md and docs/tutorial/10-visualising.md, and its source.
+EXAMPLE_BNF := docs/railroad-example.bnf
+EXAMPLE_SVG := docs/railroad-example.svg
+SVG_CHECK_DIR := target/grammar-check
 BNF_SELFCHECK_DIR := target/bnf-selfcheck
 
 .DEFAULT_GOAL := help
 
-.PHONY: help generate test-grammar ts-version-check build release test check typecheck lint fmt fmt-check clean publish publish-guard install grammar grammar-check bnf-self-check audit
+.PHONY: help generate test-grammar ts-version-check build release test check typecheck lint fmt fmt-check clean publish publish-guard install grammar grammar-check railroad-check graph-check bnf-self-check audit FORCE
 
 help: ## Show this help
 	@echo "Usage: make <target>"
@@ -23,46 +27,63 @@ $(PARSER_C): $(GRAMMAR_DIR)/grammar.js
 
 generate: $(PARSER_C) ## Regenerate parser from grammar.js (runs only if grammar.js changed)
 
-$(RAILROAD): $(GRAMMAR_BNF) $(PARSER_C)
+# The SVGs depend on the tool's code and crates as much as on their source
+# grammar, which file timestamps cannot tell, so they are always re-rendered.
+$(RAILROAD): $(GRAMMAR_BNF) $(PARSER_C) FORCE
 	$(BNF_TOOL) railroad $(GRAMMAR_BNF) -o $(RAILROAD)
+
+$(EXAMPLE_SVG): $(EXAMPLE_BNF) $(PARSER_C) FORCE
+	$(BNF_TOOL) railroad $(EXAMPLE_BNF) -o $(EXAMPLE_SVG)
+
+FORCE:
 
 $(GRAPH_PDF): $(GRAMMAR_BNF) $(PARSER_C)
 	$(BNF_TOOL) graph --format pdf $(GRAMMAR_BNF) -o $(GRAPH_PDF)
 
-grammar: $(RAILROAD) $(GRAPH_PDF) ## Regenerate grammar/railroad.svg and grammar/graph.pdf from grammar/bnf.bnf
+grammar: $(RAILROAD) $(EXAMPLE_SVG) $(GRAPH_PDF) ## Regenerate the committed diagrams (railroad SVGs and grammar/graph.pdf)
 
-# Staleness is checked via git history rather than by unconditionally
+grammar-check: railroad-check graph-check ## Fail if any committed diagram is stale
+
+# Renders each SVG afresh and compares it with the committed file, so a change in
+# the tool's output is caught even when no .bnf file changed. The renderer is
+# pure Rust and deterministic, so the bytes match across machines.
+railroad-check: $(PARSER_C)
+	@mkdir -p $(SVG_CHECK_DIR)
+	@stale=0; \
+	for pair in $(GRAMMAR_BNF):$(RAILROAD) $(EXAMPLE_BNF):$(EXAMPLE_SVG); do \
+		bnf=$${pair%:*}; svg=$${pair#*:}; out=$(SVG_CHECK_DIR)/$$(basename $$svg); \
+		$(BNF_TOOL) railroad $$bnf -o $$out || exit 1; \
+		if ! cmp -s $$out $$svg; then \
+			echo "grammar-check: $$svg is stale — run 'make grammar' and commit it" >&2; \
+			stale=1; \
+		fi; \
+	done; \
+	exit $$stale
+
+# The PDF's staleness is checked via git history rather than by unconditionally
 # re-rendering and byte-diffing: Graphviz's PDF backend is not
 # byte-reproducible across `dot` versions, so a fresh render on a different
 # Graphviz version than produced the committed graph.pdf would spuriously
 # fail even when grammar/bnf.bnf never changed (see #296). If bnf.bnf and the
-# generated outputs are all clean and bnf.bnf's last commit is an ancestor of
-# each output's last commit, the committed outputs are presumed current and
-# nothing is re-rendered. Otherwise (bnf.bnf or an output has uncommitted
-# changes, or bnf.bnf changed more recently) fall back to regenerating and
-# byte-diffing, which is deterministic within a single machine/run.
-grammar-check: ## Fail if grammar/railroad.svg or grammar/graph.pdf are stale relative to grammar/bnf.bnf
-	@if git diff --quiet -- $(GRAMMAR_BNF) $(RAILROAD) $(GRAPH_PDF) && \
-	    git diff --cached --quiet -- $(GRAMMAR_BNF) $(RAILROAD) $(GRAPH_PDF); then \
+# PDF are both clean and bnf.bnf's last commit is an ancestor of the PDF's last
+# commit, the committed PDF is presumed current and nothing is re-rendered.
+# Otherwise (either has uncommitted changes, or bnf.bnf changed more recently)
+# fall back to regenerating and byte-diffing, which is deterministic within a
+# single machine/run.
+graph-check:
+	@if git diff --quiet -- $(GRAMMAR_BNF) $(GRAPH_PDF) && \
+	    git diff --cached --quiet -- $(GRAMMAR_BNF) $(GRAPH_PDF); then \
 		bnf_commit=$$(git log -1 --format=%H -- $(GRAMMAR_BNF)); \
-		stale=0; \
-		if [ -n "$$bnf_commit" ]; then \
-			for f in $(RAILROAD) $(GRAPH_PDF); do \
-				f_commit=$$(git log -1 --format=%H -- $$f); \
-				if [ -z "$$f_commit" ] || \
-				   { [ "$$f_commit" != "$$bnf_commit" ] && ! git merge-base --is-ancestor $$bnf_commit $$f_commit; }; then \
-					stale=1; \
-				fi; \
-			done; \
-		fi; \
-		if [ "$$stale" = "0" ]; then \
-			echo "grammar-check: $(GRAMMAR_BNF) unchanged since $(RAILROAD)/$(GRAPH_PDF) were last committed — skipping regeneration"; \
+		pdf_commit=$$(git log -1 --format=%H -- $(GRAPH_PDF)); \
+		if [ -z "$$bnf_commit" ] || [ "$$pdf_commit" = "$$bnf_commit" ] || \
+		   { [ -n "$$pdf_commit" ] && git merge-base --is-ancestor $$bnf_commit $$pdf_commit; }; then \
+			echo "grammar-check: $(GRAMMAR_BNF) unchanged since $(GRAPH_PDF) was last committed — skipping regeneration"; \
 			exit 0; \
 		fi; \
 	fi; \
-	$(MAKE) grammar; \
-	git diff --exit-code $(RAILROAD) $(GRAPH_PDF) || \
-		(echo "grammar-check: generated files are stale — commit $(RAILROAD) and $(GRAPH_PDF)" >&2; exit 1)
+	$(MAKE) $(GRAPH_PDF); \
+	git diff --exit-code $(GRAPH_PDF) || \
+		(echo "grammar-check: $(GRAPH_PDF) is stale — commit it" >&2; exit 1)
 
 # Compares grammars via tree-sitter's own canonical grammar.json rather than
 # diffing generated JS text against grammar.js: that text differs in
