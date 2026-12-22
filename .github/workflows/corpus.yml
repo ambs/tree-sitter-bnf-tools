@@ -10,11 +10,11 @@ jobs:
   corpus:
     runs-on: ubuntu-latest
     steps:
-      # grammar-check's staleness heuristic walks git history across
-      # grammar/bnf.bnf and the generated diagrams (Makefile:34-43); a
+      # grammar-check's staleness heuristic for grammar/graph.pdf walks git
+      # history across it and grammar/bnf.bnf (see graph-check in Makefile); a
       # shallow checkout would make it silently too lenient for a PR whose
       # later commit updates bnf.bnf without a companion commit updating
-      # the diagrams — exactly the drift this job exists to catch.
+      # the PDF — exactly the drift this job exists to catch.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
@@ -34,9 +34,8 @@ jobs:
           restore-keys: ${{ runner.os }}-cargo-
       - run: npm install -g tree-sitter-cli@0.27.0
       # graphviz provides `dot`, needed only when grammar-check's
-      # git-history shortcut (#296) decides grammar/railroad.svg or
-      # grammar/graph.pdf are actually stale and falls back to
-      # regenerating them — the common case skips this entirely.
+      # git-history shortcut (#296) decides grammar/graph.pdf may be
+      # stale and falls back to regenerating it — the common case skips this entirely.
       - name: Install graphviz
         run: sudo apt-get update && sudo apt-get install -y graphviz
       - run: make test-grammar

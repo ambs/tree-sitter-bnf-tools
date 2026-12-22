@@ -1,0 +1,4 @@
+# arithmetic expressions
+expr   -> term ('+' term)* ;
+term   -> factor ('*' factor)* ;
+factor -> /[0-9]+/ | '(' expr ')' ;
